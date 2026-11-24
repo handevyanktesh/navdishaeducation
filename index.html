@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navdisha Education – Empowering Schools. Enriching Students.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#home" class="brand"><img src="img/logo.png" alt="Navdisha Education"></a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#programs">Our Programs ▾</a>
+    <a href="#partnership">School Partnership</a>
+    <a href="#model">Our Teaching Model</a>
+    <a href="#why">Why Choose Us?</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#" class="btn-login" id="loginLink">Login</a>
+  </nav>
+  <a href="#contact" class="btn green">Enquire Now ➜</a>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="pill">Integrated School Partnership Program</span>
+    <h1>Empowering Schools.<br><em>Enriching Students.</em></h1>
+    <p class="lead">Bridging school curriculum with competitive exam preparation.</p>
+    <div class="chips">
+      <span>📘 Foundation</span><span>🏆 Olympiad</span><span>➕ NEET</span><span>⚙️ JEE</span><span>📊 CET</span>
+    </div>
+    <div class="cta">
+      <a href="#partnership" class="btn dark">Partner With Us ➜</a>
+      <a href="#programs" class="btn outline">Explore Programs</a>
+      <a href="#contact" class="wa"><i>✆</i> Enquire Now</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="img/hero.jpg" alt="Students studying in class"></div>
+</section>
+
+<section class="challenges" id="about">
+  <p class="eyebrow">INDUSTRY REALITY &amp; CHALLENGES</p>
+  <h2>The Changing Education Landscape</h2>
+  <p class="sub">Current systemic friction points impacting student growth and wellbeing.</p>
+  <div class="grid4">
+    <div class="ch"><div class="ic">👥</div><h4>Coaching Reliance</h4><p>Rising dependency on external tuition centers after school hours.</p></div>
+    <div class="ch"><div class="ic">🕒</div><h4>Time Fatigue</h4><p>Exhausting daily travel leaving zero time for self-study.</p></div>
+    <div class="ch"><div class="ic">📖</div><h4>Syllabus Conflict</h4><p>Mismatch between school pacing and coaching class topics.</p></div>
+    <div class="ch"><div class="ic">₹</div><h4>Escalating Costs</h4><p>Exorbitant coaching fees creating financial stress.</p></div>
+  </div>
+</section>
+
+<section class="sec alt" id="programs">
+  <h2>Our Programs</h2>
+  <p class="sub">Exam-focused tracks delivered inside the school timetable.</p>
+  <div class="grid3">
+    <div class="card"><h4>Foundation (Class 6–8)</h4><p>Concept-building in Maths &amp; Science with logical reasoning.</p></div>
+    <div class="card"><h4>Olympiad (Class 6–10)</h4><p>NSO, IMO, NTSE and other national-level Olympiad training.</p></div>
+    <div class="card"><h4>NEET (Class 11–12)</h4><p>Physics, Chemistry and Biology aligned to board and NEET.</p></div>
+    <div class="card"><h4>JEE (Class 11–12)</h4><p>Main &amp; Advanced preparation with regular mock tests.</p></div>
+    <div class="card"><h4>CET (Class 11–12)</h4><p>State CET focused practice with speed and accuracy drills.</p></div>
+    <div class="card"><h4>Performance Reports</h4><p>Monthly analytics shared with school and parents.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="partnership">
+  <h2>School Partnership</h2>
+  <p class="sub">We work with your school — not against it.</p>
+  <div class="grid3">
+    <div class="card"><h4>1. Connect</h4><p>Share your school's timetable and academic goals.</p></div>
+    <div class="card"><h4>2. Integrate</h4><p>Our faculty and content fit inside regular school hours.</p></div>
+    <div class="card"><h4>3. Track</h4><p>Tests, reports and review meetings every month.</p></div>
+  </div>
+</section>
+
+<section class="sec alt" id="model">
+  <h2>Our Teaching Model</h2>
+  <p class="sub">One campus, one timetable, one syllabus.</p>
+  <div class="grid4">
+    <div class="card"><h4>Synced Syllabus</h4><p>Board and competitive topics taught together.</p></div>
+    <div class="card"><h4>Expert Faculty</h4><p>Trained mentors with exam experience.</p></div>
+    <div class="card"><h4>Regular Testing</h4><p>Weekly practice and monthly mock exams.</p></div>
+    <div class="card"><h4>Doubt Support</h4><p>Dedicated doubt-clearing sessions.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <h2>Why Choose Us?</h2>
+  <div class="grid4">
+    <div class="card"><h4>No Travel</h4><p>Coaching happens inside school.</p></div>
+    <div class="card"><h4>Lower Fees</h4><p>Affordable compared to external coaching.</p></div>
+    <div class="card"><h4>More Self-Study</h4><p>Hours saved go back to students.</p></div>
+    <div class="card"><h4>Better Results</h4><p>Aligned teaching improves outcomes.</p></div>
+  </div>
+</section>
+
+<section class="sec alt" id="contact">
+  <h2>Contact Us</h2>
+  <p class="sub">Tell us about your school and we'll get back to you.</p>
+  <form id="enquiryForm" class="form">
+    <input name="name" placeholder="Your name" required>
+    <input name="school" placeholder="School name" required>
+    <input name="phone" type="tel" placeholder="Phone number" required>
+    <textarea name="msg" rows="3" placeholder="Message"></textarea>
+    <button class="btn green" type="submit">Send Enquiry</button>
+    <p id="formMsg" class="note"></p>
+  </form>
+  <div class="saved" id="saved" hidden>
+    <h4>Your saved enquiries (stored in this browser)</h4>
+    <ul id="savedList"></ul>
+    <button class="link" id="clearData">Clear saved data</button>
+  </div>
+</section>
+
+<footer>© 2026 Navdisha Education · Demo website</footer>
+
+<!-- Login modal -->
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <button class="x" id="closeModal" aria-label="Close">×</button>
+    <h3>Login</h3>
+    <p class="note">Demo: any email + password (4+ chars) works. Or use <b>demo@navdisha.com / demo123</b>.</p>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="pass" placeholder="Password" minlength="4" required>
+      <button class="btn green" type="submit">Login</button>
+      <p id="loginMsg" class="note"></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
