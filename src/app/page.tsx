@@ -54,7 +54,7 @@ export default function HomePage() {
       {/* Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <div className="h-1 w-full bg-gradient-to-r from-[#0f1f4b] via-blue-600 to-emerald-500" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
           <a href="#home" className="group flex items-center gap-3 shrink-0">
             <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 shadow-2xs group-hover:border-emerald-300 transition">
               <img
@@ -135,7 +135,7 @@ export default function HomePage() {
           id="home"
           className="bg-gradient-to-b from-[#eef4fb] via-white to-emerald-50/30 border-b border-slate-100"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-8">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -312,7 +312,7 @@ export default function HomePage() {
 
         {/* Page 2: Industry Reality & Challenges */}
         <section id="challenges" className="py-16 sm:py-20 bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-rose-600">
                 Industry Reality &amp; Challenges
@@ -336,7 +336,7 @@ export default function HomePage() {
 
         {/* Page 3: Strategic Answer - Our Integrated Solution */}
         <section id="solution" className="py-16 sm:py-20 bg-[#f3f7fc]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Strategic Answer
@@ -359,7 +359,7 @@ export default function HomePage() {
 
         {/* Page 4: Program Offerings - What We Provide */}
         <section id="offerings" className="py-16 sm:py-20 bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Program Offerings
@@ -408,7 +408,7 @@ export default function HomePage() {
 
         {/* Page 5 & Page 6: Curriculum Architecture & Integrated Time Management */}
         <section id="curriculum" className="py-16 sm:py-20 bg-[#f3f7fc]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 space-y-16">
             {/* Foundation 6-10 */}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
@@ -478,7 +478,7 @@ export default function HomePage() {
 
         {/* Page 7: Complete Operational Support */}
         <section className="py-16 sm:py-20 bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 End-to-End Execution
@@ -501,7 +501,7 @@ export default function HomePage() {
 
         {/* Page 10 & Page 11: Benefits for School, Students & Parents */}
         <section className="py-16 sm:py-20 bg-[#f3f7fc]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 space-y-16">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Institutional Edge
@@ -606,7 +606,7 @@ export default function HomePage() {
 
         {/* Page 12: Partnership Implementation Model */}
         <section id="roadmap" className="py-16 sm:py-20 bg-[#f3f7fc]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Roadmap to Launch
@@ -630,7 +630,7 @@ export default function HomePage() {
 
         {/* Page 13: Partnership Vision (Dark Section) */}
         <section className="py-16 sm:py-20 bg-[#0b132b] text-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-sky-400">
                 Partnership Vision
@@ -680,7 +680,7 @@ export default function HomePage() {
 
         {/* Contact & Real Enquiry Form */}
         <section id="contact" className="py-16 sm:py-20 bg-[#f3f7fc]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
             <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
@@ -732,7 +732,7 @@ export default function HomePage() {
       </main>
 
       <footer className="bg-[#0f1f4b] text-slate-300 py-8 border-t border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
           <p>© {new Date().getFullYear()} NavDisha Education. All rights reserved.</p>
           <p className="text-slate-400">
             Integrated School Partnership Program · Grades 6–12 (Foundation, Olympiad, NEET, JEE,
