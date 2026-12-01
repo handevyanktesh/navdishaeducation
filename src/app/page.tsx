@@ -52,22 +52,33 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0f1f4b]">
       {/* Sticky Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        <div className="h-1 w-full bg-gradient-to-r from-[#0f1f4b] via-blue-600 to-emerald-500" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-3 shrink-0">
-            <img
-              src="/img/logo.png"
-              alt="NavDisha Education"
-              className="h-12 sm:h-14 w-auto object-contain"
-            />
+          <a href="#home" className="group flex items-center gap-3 shrink-0">
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 shadow-2xs group-hover:border-emerald-300 transition">
+              <img
+                src="/img/logo.png"
+                alt="NavDisha Education"
+                className="h-10 sm:h-11 w-auto object-contain"
+              />
+            </div>
+            <div className="hidden xl:flex flex-col border-l border-slate-200 pl-3 leading-tight">
+              <span className="text-[11px] font-extrabold tracking-wider text-[#0f1f4b] uppercase">
+                NavDisha Education
+              </span>
+              <span className="text-[10px] font-semibold tracking-wide text-emerald-700">
+                Empowering Schools. Enriching Students.
+              </span>
+            </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+          <nav className="hidden lg:flex items-center gap-1 rounded-full bg-slate-100/80 border border-slate-200/80 p-1.5 text-xs xl:text-sm font-medium text-slate-600">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-emerald-600 transition-colors py-1"
+                className="rounded-full px-3.5 py-1.5 hover:bg-white hover:text-[#0f1f4b] hover:shadow-2xs transition-all"
               >
                 {link.label}
               </a>
@@ -77,7 +88,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 transition shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white text-sm font-semibold px-5 py-2.5 transition shadow-sm hover:shadow-md"
             >
               <span>Enquire Now</span>
               <ArrowRight className="w-4 h-4" />
@@ -87,7 +98,7 @@ export default function HomePage() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="lg:hidden rounded-lg p-2 text-slate-700 hover:bg-slate-100"
+              className="lg:hidden rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -119,36 +130,34 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1">
-        {/* Page 1: Hero + Target Cohort */}
+        {/* Page 1: Educational Intro Hero (PDF Page 1) + Target Cohort */}
         <section
           id="home"
-          className="bg-gradient-to-br from-[#eef4fb] via-white to-emerald-50/40 border-b border-slate-100"
+          className="bg-gradient-to-b from-[#eef4fb] via-white to-emerald-50/30 border-b border-slate-100"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="lg:col-span-6 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700">
-                    Strategic Collaboration
+                    Your School&apos;s Digital Transformation Partner
                   </span>
                   <span className="rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold text-emerald-800">
                     Powered by NavDisha Education
                   </span>
-                  <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">
-                    Institutional Academic Proposal
-                  </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f1f4b] leading-[1.15]">
-                  Integrated School Partnership Program
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f1f4b] leading-[1.15]">
+                  Transform Your School Into a Smarter, More Connected Learning Institution.
                 </h1>
 
-                <p className="text-xl sm:text-2xl font-bold italic text-blue-600">
+                <p className="text-lg sm:text-xl font-bold italic text-blue-600">
                   Empowering Schools. Enriching Students.
                 </p>
 
-                <p className="text-base sm:text-lg text-slate-600 max-w-xl underline decoration-emerald-500/40 underline-offset-4">
-                  Bridging school curriculum with competitive exam preparation.
+                <p className="text-base text-slate-600 max-w-xl leading-relaxed">
+                  An integrated digital school and learning ecosystem bridging classroom curriculum
+                  with conceptual mastery and competitive exam readiness.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -177,32 +186,89 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white">
-                  <img
-                    src="/img/hero.jpg"
-                    alt="Students learning in an integrated classroom"
-                    className="w-full h-72 sm:h-96 object-cover"
-                  />
-                  <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 backdrop-blur p-4 shadow-lg border border-slate-100 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                        One Campus · One Timetable
-                      </p>
-                      <p className="text-sm font-bold text-[#0f1f4b]">
-                        Grades 6–12 Integrated Coaching
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 shrink-0">
-                      100% In-School
-                    </span>
+              <div className="lg:col-span-6">
+                <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-[#0f1f4b]">
+                  <div className="relative h-64 sm:h-80 lg:h-[340px] w-full">
+                    <img
+                      src="/img/hero-classroom.jpg"
+                      alt="Teacher guiding students at an interactive smartboard in a connected classroom"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="bg-[#0f1f4b] px-4 py-3 text-center">
+                    <p className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase">
+                      Digital Learning <span className="text-emerald-400 mx-1.5">•</span> Teacher
+                      Empowerment <span className="text-emerald-400 mx-1.5">•</span> Academic
+                      Analytics <span className="text-emerald-400 mx-1.5">•</span> Parent Connect
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Target Cohort Card (PDF Page 1) */}
-            <div className="mt-12 rounded-2xl bg-white border border-slate-200 border-t-4 border-t-emerald-600 p-6 sm:p-8 shadow-sm">
+            {/* 4 Intro Pillars from PDF Page 1 */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  label: "Digital Learning",
+                  desc: "Content that extends learning",
+                  border: "border-t-emerald-500",
+                  titleColor: "text-emerald-700",
+                  bg: "bg-emerald-50/40",
+                },
+                {
+                  label: "Teacher Enablement",
+                  desc: "Tools that support teaching",
+                  border: "border-t-blue-600",
+                  titleColor: "text-blue-700",
+                  bg: "bg-blue-50/40",
+                },
+                {
+                  label: "Academic Insights",
+                  desc: "Data-informed decisions",
+                  border: "border-t-emerald-500",
+                  titleColor: "text-emerald-700",
+                  bg: "bg-emerald-50/40",
+                },
+                {
+                  label: "Student Development",
+                  desc: "Learning beyond marks",
+                  border: "border-t-blue-600",
+                  titleColor: "text-blue-700",
+                  bg: "bg-blue-50/40",
+                },
+              ].map((pillar) => (
+                <div
+                  key={pillar.label}
+                  className={`rounded-2xl border border-slate-200 border-t-4 ${pillar.border} ${pillar.bg} p-4 sm:p-5`}
+                >
+                  <p className={`text-xs font-extrabold uppercase tracking-wider ${pillar.titleColor}`}>
+                    {pillar.label}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-slate-700">{pillar.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* The NavDisha Promise Banner (PDF Page 1) */}
+            <div className="rounded-2xl bg-[#0f1f4b] text-white p-6 sm:p-7 border-b-4 border-emerald-500 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+                  The NavDisha Promise
+                </p>
+                <p className="mt-1.5 text-base sm:text-xl font-bold leading-snug">
+                  Bring digital learning, classroom resources, teacher support and academic
+                  insights into one connected school ecosystem.
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-slate-300">
+                  Technology should strengthen the teacher, connect the school community and make
+                  learning more accessible.
+                </p>
+              </div>
+            </div>
+
+            {/* Target Cohort Card (Preserved) */}
+            <div className="rounded-2xl bg-white border border-slate-200 border-t-4 border-t-emerald-600 p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
