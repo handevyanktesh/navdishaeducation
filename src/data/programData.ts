@@ -79,27 +79,6 @@ export const CHALLENGES: CardDetail[] = [
       ctaLabel: "View 4-Phase Curriculum",
     },
   },
-  {
-    id: "escalating-costs",
-    number: "04",
-    title: "Escalating Costs",
-    summary: "Exorbitant coaching fees creating intense financial stress.",
-    extendedNote:
-      "High tuition costs place a heavy burden on families without guaranteeing academic outcomes.",
-    iconName: "IndianRupee",
-    accent: "indigo",
-    details: {
-      overview:
-        "Traditional coaching institutes charge ₹30,000–₹40,000+ per year for Foundation (and significantly more for 11th–12th) on top of regular school fees.",
-      keyPoints: [
-        "Heavy financial burden on middle-income families.",
-        "Additional hidden costs for transport, study material, and test series.",
-        "No accountability or integration with the student's school performance.",
-      ],
-      impact: "NavDisha delivers superior in-school coaching at ~₹15,000/year—over 50% savings.",
-      ctaLabel: "Compare Cost Value",
-    },
-  },
 ];
 
 export const SOLUTIONS: CardDetail[] = [
@@ -122,26 +101,8 @@ export const SOLUTIONS: CardDetail[] = [
     },
   },
   {
-    id: "expert-faculty",
-    number: "02",
-    title: "Expert Faculty",
-    summary: "Specialist master educators delivering deep conceptual clarity.",
-    iconName: "GraduationCap",
-    accent: "blue",
-    details: {
-      overview:
-        "NavDisha deploys vetted, experienced subject specialists for Physics, Chemistry, Mathematics, Biology, and Mental Ability directly on your campus.",
-      keyPoints: [
-        "Trained mentors with proven track records in Olympiad, JEE, NEET, and CET.",
-        "Focus on first-principles understanding rather than rote memorization.",
-        "Consistent academic quality managed and audited by NavDisha's central team.",
-      ],
-      impact: "Schools gain tier-1 competitive coaching faculty without recruitment headaches.",
-    },
-  },
-  {
     id: "structured-testing",
-    number: "03",
+    number: "02",
     title: "Structured Testing",
     summary: "National-level benchmarking and micro-performance diagnostics.",
     iconName: "BarChart3",
@@ -159,16 +120,15 @@ export const SOLUTIONS: CardDetail[] = [
   },
   {
     id: "active-mentorship",
-    number: "04",
+    number: "03",
     title: "Active Mentorship",
-    summary: "Continuous student engagement and dedicated doubt resolution.",
+    summary: "Continuous student engagement and academic guidance.",
     iconName: "MessageSquareHeart",
     accent: "indigo",
     details: {
       overview:
-        "Beyond lectures, our mentors guide students through study planning, exam temperament, and daily doubt clearing.",
+        "Beyond lectures, our mentors guide students through study planning, exam temperament, and structured revision.",
       keyPoints: [
-        "Structured daily doubt-solving counters inside school hours.",
         "Periodic motivation and study-technique workshops.",
         "1-on-1 academic counseling during Parent–Teacher Reviews.",
       ],
@@ -178,23 +138,6 @@ export const SOLUTIONS: CardDetail[] = [
 ];
 
 export const OFFERINGS: CardDetail[] = [
-  {
-    id: "offer-faculty",
-    title: "Expert Subject Faculty",
-    summary: "Specialized, experienced educators for Physics, Chemistry, Mathematics, and Biology.",
-    iconName: "GraduationCap",
-    accent: "blue",
-    details: {
-      overview:
-        "Dedicated subject specialists deployed on-campus to handle competitive and foundation modules.",
-      keyPoints: [
-        "Full coverage of Physics, Chemistry, Mathematics, Biology, and Mental Ability.",
-        "Standardized lesson plans and pedagogy across all batches.",
-        "Backup faculty support to ensure zero class cancellations.",
-      ],
-      impact: "Immediate elevation of your school's STEM teaching capability.",
-    },
-  },
   {
     id: "offer-syllabus",
     title: "Complete Syllabus Coverage",
@@ -210,23 +153,6 @@ export const OFFERINGS: CardDetail[] = [
         "Planned revision buffers before school and national exams.",
       ],
       impact: "Higher board averages alongside competitive exam readiness.",
-    },
-  },
-  {
-    id: "offer-material",
-    title: "Physical Study Material",
-    summary: "Comprehensive printed foundation books and structured practice modules delivered to students.",
-    iconName: "BookMarked",
-    accent: "teal",
-    details: {
-      overview:
-        "Well-researched, grade-specific printed workbooks and concept compendiums distributed directly to enrolled students.",
-      keyPoints: [
-        "Graded exercises: Level 1 (School/Board), Level 2 (Foundation), Level 3 (Olympiad/JEE/NEET).",
-        "Formula handbooks and chapter-summary sheets.",
-        "Zero extra procurement hassle for parents or school.",
-      ],
-      impact: "Everything students need in one structured, high-quality kit.",
     },
   },
   {
@@ -290,8 +216,7 @@ export const OFFERINGS: CardDetail[] = [
       overview:
         "NavDisha acts as a true turnkey academic partner—handling operations so school leadership stays stress-free.",
       keyPoints: [
-        "Timetable integration, attendance tracking, and faculty coordination.",
-        "Transparent fee administration and billing documentation.",
+        "Timetable integration, attendance tracking, and academic coordination.",
         "Scheduled Parent–Teacher Reviews and academic audits.",
       ],
       impact: "Zero operational complexity for school management.",
@@ -304,17 +229,16 @@ export const FOUNDATION_TRACKS: CardDetail[] = [
     id: "core-stem",
     number: "01",
     title: "Core STEM Subjects",
-    summary: "Physics, Chemistry, Math, Biology and Mental Ability.",
+    summary: "Physics, Chemistry, Mathematics, and Biology.",
     iconName: "FlaskConical",
     accent: "blue",
     details: {
       overview:
-        "Strong conceptual grounding across all core science and reasoning disciplines for Classes 6–10.",
+        "Strong conceptual grounding across all core science and mathematics disciplines for Classes 6–10.",
       keyPoints: [
         "Physics & Chemistry: Real-world phenomena, numericals, and lab-linked concepts.",
         "Mathematics: Algebra, Geometry, Number Theory, and speed calculation.",
         "Biology: Visual conceptual mastery building towards NEET.",
-        "Mental Ability: Logical reasoning, pattern recognition, and analytical puzzles.",
       ],
       impact: "Prepares students effortlessly for both board exams and Classes 11–12 STEM tracks.",
     },
@@ -495,33 +419,15 @@ export const CURRICULUM_PHASES: CardDetail[] = [
 
 export const OPERATIONAL_SUPPORT: CardDetail[] = [
   {
-    id: "ops-fee",
-    number: "01",
-    title: "Fee Administration",
-    summary: "Transparent payment processing and complete billing documentation.",
-    iconName: "Receipt",
-    accent: "blue",
-    details: {
-      overview:
-        "Clean, auditable fee collection and invoicing processes designed for institutional peace of mind.",
-      keyPoints: [
-        "GST-compliant receipts and transparent ledger tracking.",
-        "Flexible installment options for parents if approved by the school.",
-        "Automated reconciliation and monthly school share payouts.",
-      ],
-      impact: "Zero accounting friction for school administrators.",
-    },
-  },
-  {
     id: "ops-ptm",
-    number: "02",
+    number: "01",
     title: "Parent–Teacher Reviews",
     summary: "Periodic progress reporting and transparent performance counseling.",
     iconName: "UsersRound",
     accent: "blue",
     details: {
       overview:
-        "NavDisha faculty actively participate in PTMs to present clear, data-backed student progress.",
+        "NavDisha educators actively participate in PTMs to present clear, data-backed student progress.",
       keyPoints: [
         "Individual student scorecards and attendance summaries.",
         "Actionable study plans shared directly with parents.",
@@ -532,7 +438,7 @@ export const OPERATIONAL_SUPPORT: CardDetail[] = [
   },
   {
     id: "ops-engagement",
-    number: "03",
+    number: "02",
     title: "Student Engagement",
     summary: "Active motivation sessions and practical study technique workshops.",
     iconName: "Sparkles",
@@ -546,24 +452,6 @@ export const OPERATIONAL_SUPPORT: CardDetail[] = [
         "Peer recognition programs and Olympiad felicitation.",
       ],
       impact: "Motivated students who enjoy learning without burnout.",
-    },
-  },
-  {
-    id: "ops-doubt",
-    number: "04",
-    title: "Doubt Resolution Support",
-    summary: "Structured daily doubt-solving counters and academic coordination.",
-    iconName: "HelpCircle",
-    accent: "indigo",
-    details: {
-      overview:
-        "No student goes home with unresolved questions—our faculty stay accessible on campus.",
-      keyPoints: [
-        "Dedicated daily doubt-clearing slots inside school hours.",
-        "1-on-1 attention for shy or struggling learners.",
-        "Supplementary digital video solutions for home revision.",
-      ],
-      impact: "Ensures complete conceptual closure after every chapter.",
     },
   },
 ];
@@ -614,7 +502,7 @@ export const SCHOOL_BENEFITS: CardDetail[] = [
     accent: "blue",
     details: {
       overview:
-        "Parents save over 50% in coaching fees and eliminate risky late-evening commutes—and they credit your school for it.",
+        "Parents get integrated competitive preparation inside the school and eliminate risky late-evening commutes—and they credit your school for it.",
       keyPoints: [
         "Single point of accountability for school and competitive prep.",
         "Regular PTM insights and transparent performance tracking.",
@@ -656,7 +544,7 @@ export const IMPLEMENTATION_ROADMAP: CardDetail[] = [
         "We begin with a strategic discovery meeting with your school management and principal to tailor the program.",
       keyPoints: [
         "Define target grades (6–10 Foundation and/or 11–12 NEET/JEE/CET).",
-        "Finalize batch sizes, fee structure, and school revenue share.",
+        "Finalize batch sizes, academic schedule, and partnership scope.",
         "Sign MoU with clear academic KPIs and service-level commitments.",
       ],
       impact: "A customized partnership blueprint ready in 1 week.",
@@ -666,7 +554,7 @@ export const IMPLEMENTATION_ROADMAP: CardDetail[] = [
     id: "step-orientation",
     number: "02",
     title: "Orientation",
-    summary: "Parent seminar, student enrolment and demo lectures.",
+    summary: "Parent seminar and student enrolment.",
     iconName: "Presentation",
     accent: "blue",
     details: {
@@ -702,7 +590,7 @@ export const IMPLEMENTATION_ROADMAP: CardDetail[] = [
     id: "step-launch",
     number: "04",
     title: "Launch",
-    summary: "On-campus faculty deployment and classroom kickoff.",
+    summary: "Program launch and classroom kickoff.",
     iconName: "Rocket",
     accent: "blue",
     details: {
@@ -720,7 +608,7 @@ export const IMPLEMENTATION_ROADMAP: CardDetail[] = [
     id: "step-reviews",
     number: "05",
     title: "Reviews",
-    summary: "Continuous testing, PTMs and academic audits.",
+    summary: "Continuous testing and academic audits.",
     iconName: "FileCheck2",
     accent: "blue",
     details: {
@@ -783,9 +671,9 @@ export const VISION_PILLARS: CardDetail[] = [
     accent: "amber",
     details: {
       overview:
-        "A true win-win partnership that strengthens your school's academic brand and generates predictable institutional revenue.",
+        "A true win-win partnership that strengthens your school's academic brand and long-term institutional value.",
       keyPoints: [
-        "₹2,000/student fixed school revenue share with turnkey execution.",
+        "Turnkey academic execution with zero operational complexity.",
         "Higher student retention and stronger new admissions year over year.",
       ],
       impact: "Long-term institutional prosperity without operational burden.",

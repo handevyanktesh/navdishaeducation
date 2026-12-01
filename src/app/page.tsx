@@ -10,7 +10,6 @@ import {
   PhoneCall,
   ShieldCheck,
   X,
-  XCircle,
 } from "lucide-react";
 import {
   CHALLENGES,
@@ -27,7 +26,6 @@ import {
 } from "@/data/programData";
 import { InteractiveCard } from "@/components/InteractiveCard";
 import { CardDetailModal } from "@/components/CardDetailModal";
-import { RevenueProposalSection } from "@/components/RevenueProposalSection";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CardIcon } from "@/components/IconMapper";
 
@@ -36,7 +34,6 @@ const NAV_LINKS = [
   { href: "#challenges", label: "Why Integrated" },
   { href: "#offerings", label: "What We Provide" },
   { href: "#curriculum", label: "Curriculum" },
-  { href: "#value", label: "Value & Model" },
   { href: "#roadmap", label: "Partnership" },
   { href: "#contact", label: "Contact Us" },
 ];
@@ -45,11 +42,9 @@ export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCard, setSelectedCard] = useState<CardDetail | null>(null);
   const [preselectedTopic, setPreselectedTopic] = useState<string | undefined>();
-  const [preselectedStudents, setPreselectedStudents] = useState<string | undefined>();
 
-  function scrollToContact(topic?: string, students?: number) {
+  function scrollToContact(topic?: string) {
     if (topic) setPreselectedTopic(topic);
-    if (students) setPreselectedStudents(String(students));
     const el = document.getElementById("contact");
     el?.scrollIntoView({ behavior: "smooth" });
   }
@@ -199,7 +194,7 @@ export default function HomePage() {
                       </p>
                     </div>
                     <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 shrink-0">
-                      50% Cost Savings
+                      100% In-School
                     </span>
                   </div>
                 </div>
@@ -265,7 +260,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 grid md:grid-cols-3 gap-6">
               {CHALLENGES.map((card) => (
                 <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
               ))}
@@ -288,7 +283,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 grid md:grid-cols-3 gap-6">
               {SOLUTIONS.map((card) => (
                 <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
               ))}
@@ -430,7 +425,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 grid md:grid-cols-2 gap-6">
               {OPERATIONAL_SUPPORT.map((card) => (
                 <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
               ))}
@@ -438,131 +433,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Page 8 & Page 9: Cost Value Proposition + Gated School Partner Revenue Model */}
-        <section id="value" className="py-16 sm:py-20 bg-[#f3f7fc]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                Cost Value Proposition
-              </p>
-              <h2 className="mt-1.5 text-2xl sm:text-4xl font-extrabold text-[#0f1f4b]">
-                Affordable Education Without Quality Compromise
-              </h2>
-              <p className="mt-2 text-slate-600">
-                Premium foundation coaching delivered directly within schools at half the market
-                price.
-              </p>
-            </div>
-
-            <div className="mt-10 space-y-5">
-              {/* Our Integrated Program */}
-              <div className="rounded-2xl border-2 border-blue-600 bg-white p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-md bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                      50% SAVINGS
-                    </span>
-                    <h3 className="text-xl font-bold text-[#0f1f4b]">Our Integrated Program</h3>
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                      Foundation (6th–10th)
-                    </span>
-                  </div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-blue-600">
-                    ₹15k <span className="text-sm font-medium text-slate-500">/ year</span>
-                  </p>
-                </div>
-
-                <div className="mt-6 grid md:grid-cols-3 gap-4">
-                  {[
-                    {
-                      title: "Uncompromising Quality",
-                      desc: "Specialist faculty, deep concept clarity, and competitive entrance prep.",
-                    },
-                    {
-                      title: "In-School Convenience",
-                      desc: "Zero extra commute time with lessons smoothly integrated into school hours.",
-                    },
-                    {
-                      title: "Complete Academic Support",
-                      desc: "Includes regular testing, PTM reviews, and dedicated daily doubt resolution.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-bold text-[#0f1f4b]">{item.title}</p>
-                        <p className="text-xs text-slate-600 mt-1">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* External Coaching Centers */}
-              <div className="rounded-2xl border border-slate-200 bg-white/80 p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-md bg-rose-100 px-3 py-1 text-xs font-bold text-rose-700">
-                      MARKET STANDARD
-                    </span>
-                    <h3 className="text-xl font-bold text-slate-700">External Coaching Centers</h3>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Foundation (6th–10th)
-                    </span>
-                  </div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-slate-700">
-                    ₹30k – ₹40k <span className="text-sm font-medium text-slate-500">/ year</span>
-                  </p>
-                </div>
-
-                <div className="mt-6 grid md:grid-cols-3 gap-4">
-                  {[
-                    {
-                      title: "High Financial Burden",
-                      desc: "Expensive annual fees creating substantial strain on family budgets.",
-                    },
-                    {
-                      title: "Added Commute & Fatigue",
-                      desc: "Travel expenses and 3+ daily hours lost in hazardous late commuting.",
-                    },
-                    {
-                      title: "Fragmented Learning",
-                      desc: "Disconnected curricula causing duplicate lectures and unnecessary stress.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-start gap-3"
-                    >
-                      <XCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-bold text-slate-800">{item.title}</p>
-                        <p className="text-xs text-slate-500 mt-1">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <p className="text-xs italic text-slate-500">
-                * Indicative annual fees. Final structure validated to match local market dynamics.
-              </p>
-            </div>
-
-            {/* Page 9: Revenue Sharing behind Request Proposal / School Partner Toggle */}
-            <RevenueProposalSection
-              onRequestProposal={(students) =>
-                scrollToContact(`Custom School Revenue Proposal (${students} students)`, students)
-              }
-            />
-          </div>
-        </section>
-
         {/* Page 10 & Page 11: Benefits for School, Students & Parents */}
-        <section className="py-16 sm:py-20 bg-white">
+        <section className="py-16 sm:py-20 bg-[#f3f7fc]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
@@ -640,7 +512,7 @@ export default function HomePage() {
                     {[
                       {
                         title: "Direct Savings",
-                        desc: "Over 50% cost reduction compared to private coaching.",
+                        desc: "Over 95% cost reduction compared to private coaching.",
                       },
                       {
                         title: "Safety & Convenience",
@@ -766,7 +638,7 @@ export default function HomePage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>Custom timetable &amp; revenue-sharing proposal for your school.</span>
+                      <span>Custom timetable &amp; academic integration plan for your school.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -786,10 +658,7 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-7">
-                <EnquiryForm
-                  preselectedTopic={preselectedTopic}
-                  preselectedStudents={preselectedStudents}
-                />
+                <EnquiryForm preselectedTopic={preselectedTopic} />
               </div>
             </div>
           </div>

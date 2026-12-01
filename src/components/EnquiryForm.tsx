@@ -5,21 +5,16 @@ import { CheckCircle2, Loader2, Mail, Send, AlertCircle } from "lucide-react";
 
 interface EnquiryFormProps {
   preselectedTopic?: string;
-  preselectedStudents?: string;
 }
 
 const ENQUIRY_TYPES = [
   "School Partnership & Demo",
-  "Custom School Revenue Proposal",
   "Foundation Program (Grades 6–10)",
   "NEET / JEE / CET Integrated (Grades 11–12)",
   "Parent / Student Admission Enquiry",
 ];
 
-export function EnquiryForm({
-  preselectedTopic,
-  preselectedStudents,
-}: EnquiryFormProps) {
+export function EnquiryForm({ preselectedTopic }: EnquiryFormProps) {
   const [name, setName] = useState("");
   const [role, setRole] = useState("Principal / Management");
   const [schoolName, setSchoolName] = useState("");
@@ -43,13 +38,6 @@ export function EnquiryForm({
       );
     }
   }, [preselectedTopic]);
-
-  useEffect(() => {
-    if (preselectedStudents) {
-      setEnquiryType("Custom School Revenue Proposal");
-      setStudentCount(preselectedStudents);
-    }
-  }, [preselectedStudents]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
