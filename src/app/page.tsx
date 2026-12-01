@@ -58,9 +58,9 @@ export default function HomePage() {
           <a href="#home" className="group flex items-center gap-3 shrink-0">
             <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 shadow-2xs group-hover:border-emerald-300 transition">
               <img
-                src="/img/logo.png"
+                src="/img/logo.jpg"
                 alt="NavDisha Education"
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-10 sm:h-11 w-auto object-contain rounded-md"
               />
             </div>
             <div className="hidden xl:flex flex-col border-l border-slate-200 pl-3 leading-tight">
