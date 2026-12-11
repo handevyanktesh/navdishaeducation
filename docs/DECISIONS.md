@@ -1,0 +1,17 @@
+# Architectural Decisions
+
+## ADR-001: Split Repository into `frontend/` and `backend/`
+- **Decision:** Move the Next.js application into `frontend/` and establish `backend/` for Supabase migrations and edge functions, keeping `docs/` and `README.md` at the repository root.
+- **Rationale:** Clean separation between Vercel frontend deployment (`Root Directory = frontend`) and Supabase backend artifacts without rewriting application code.
+
+## ADR-002: Keep Marketing Home Page Identical
+- **Decision:** Preserve the marketing home page (`/`) and `/api/enquiry` route unchanged during restructuring.
+- **Rationale:** The live business site on Vercel (`www.navdishaeducation.com`) is actively used for school partnership demos and enquiry capture.
+
+## ADR-003: Supabase Backend with Email OTP + Google OAuth
+- **Decision:** Use Supabase (free tier) for PostgreSQL, RLS, and Auth (Google OAuth + Email OTP), with a single admin (`navdishaeducation@gmail.com`) and admin-invited teacher/student accounts.
+- **Rationale:** Eliminates separate backend hosting overhead initially while supporting strict RLS and role-based access. Mobile SMS OTP and Expo app are deferred.
+
+## ADR-004: No Public Fee, Pricing, or Revenue Content
+- **Decision:** Keep all fee structures, pricing comparisons, and revenue-sharing models off the public website.
+- **Rationale:** Commercial terms are discussed privately during school partnership consultations.
