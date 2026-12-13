@@ -25,6 +25,7 @@ export function EnquiryForm({ preselectedTopic }: EnquiryFormProps) {
   const [grades, setGrades] = useState("Grades 6 to 10 (Foundation & Olympiad)");
   const [studentCount, setStudentCount] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -59,6 +60,7 @@ export function EnquiryForm({ preselectedTopic }: EnquiryFormProps) {
           grades,
           studentCount,
           message,
+          website,
         }),
       });
 
@@ -96,6 +98,24 @@ export function EnquiryForm({ preselectedTopic }: EnquiryFormProps) {
         <Mail className="w-4 h-4" />
         <span>Instant Email Notification to NavDisha Team</span>
       </div>
+
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        tabIndex={-1}
+        aria-hidden="true"
+        autoComplete="off"
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          width: "1px",
+          height: "1px",
+          opacity: 0,
+          pointerEvents: "none",
+        }}
+      />
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>

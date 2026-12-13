@@ -66,6 +66,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
+  if (email === "navdishaeducation@gmail.com") {
+    return NextResponse.json(
+      { error: "Cannot invite the platform admin email (navdishaeducation@gmail.com)." },
+      { status: 400 }
+    );
+  }
+
   if (role !== "teacher" && role !== "student") {
     return NextResponse.json(
       { error: "Role must be either teacher or student." },
