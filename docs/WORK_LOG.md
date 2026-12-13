@@ -20,3 +20,11 @@
 - Implemented `schools`, `profiles`, `invitations`, and `enquiries` tables, single-admin unique index (`profiles_single_admin_idx`) + email check constraint, fail-closed `guard_profile_privileged_columns()` trigger, verified-email `claim_invitation_for_user()` trigger, column-level privileges, and RLS on all tables.
 - Verified on DEV: unverified signups remain `pending`; email verification claims invitations cleanly; `authenticated` self-role updates are rejected (`42501`).
 - Security advisor (`get_advisors`) flagged 3 `WARN` notices (`0029_authenticated_security_definer_function_executable`) for `is_admin()`, `current_user_school_id()`, and `is_active_teacher()`, which are intentionally executable by `authenticated` for RLS evaluation.
+
+## 2026-12-13 — Phase 2 (Step 3): Auth, `proxy.ts` & Role-Protected Portal (`feat/supabase-auth`)
+- Verified `list_migrations` on DEV matches `20261211112000_init_schema_and_rls` with zero out-of-band DDL.
+- Verified additional DEV profile checks (rolled back): `authenticated` can update own `full_name`; cannot update another user's profile; cannot update `role`, `status`, `school_id`, or `email`.
+- Installed `@supabase/supabase-js` and `@supabase/ssr` inside `frontend/`.
+- Added Supabase SSR/browser/admin helpers (`frontend/src/lib/supabase/*`), role redirect helper (`frontend/src/lib/auth/redirects.ts`), and Next.js 16 `frontend/src/proxy.ts` (skips `/`, static assets, and `/api/enquiry`).
+- Added `/login` (Google OAuth + Email/Password + `"Portal opening soon"` fallback when env vars missing), `/signup` (6-digit email OTP), `/forgot-password` (OTP recovery), `/auth/callback`, `/auth/signout`, `PortalShell` left rail, and server-authorized `/admin`, `/teacher`, `/student`, and `/pending` pages.
+- Verified `npx tsc --noEmit` and `npm run build` inside `frontend/` pass with exit code `0`.
