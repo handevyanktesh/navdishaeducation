@@ -13,3 +13,10 @@
   - `npm run dev` verified at `1440x900` (`356858` bytes), `1024x900` (`454300` bytes), `768x900` (`633266` bytes), and `390x844` — all viewport screenshots byte-for-byte identical to `docs/baseline/`.
   - `POST /api/enquiry` verified responding cleanly (`400` validation JSON on empty payload; route moved intact).
   - Removed old generated root `node_modules/`, `.next/`, and `tsconfig.tsbuildinfo` after `frontend/` build succeeded.
+
+## 2026-12-13 — Phase 2 (Step 2): Database Schema, RLS & Single-Admin Lock (`feat/supabase-auth`)
+- Created branch `feat/supabase-auth` from `main`.
+- Added [20261211112000_init_schema_and_rls.sql](backend/supabase/migrations/20261211112000_init_schema_and_rls.sql) and applied it to DEV Supabase (`20261211112000_init_schema_and_rls`).
+- Implemented `schools`, `profiles`, `invitations`, and `enquiries` tables, single-admin unique index (`profiles_single_admin_idx`) + email check constraint, fail-closed `guard_profile_privileged_columns()` trigger, verified-email `claim_invitation_for_user()` trigger, column-level privileges, and RLS on all tables.
+- Verified on DEV: unverified signups remain `pending`; email verification claims invitations cleanly; `authenticated` self-role updates are rejected (`42501`).
+- Security advisor (`get_advisors`) flagged 3 `WARN` notices (`0029_authenticated_security_definer_function_executable`) for `is_admin()`, `current_user_school_id()`, and `is_active_teacher()`, which are intentionally executable by `authenticated` for RLS evaluation.
