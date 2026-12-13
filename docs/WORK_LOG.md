@@ -28,9 +28,13 @@
 - Added Supabase SSR/browser/admin helpers (`frontend/src/lib/supabase/*`), role redirect helper (`frontend/src/lib/auth/redirects.ts`), and Next.js 16 `frontend/src/proxy.ts` (skips `/`, static assets, and `/api/enquiry`).
 - Added `/login` (Google OAuth + Email/Password + `"Portal opening soon"` fallback when env vars missing), `/signup` (6-digit email OTP), `/forgot-password` (OTP recovery), `/auth/callback`, `/auth/signout`, `PortalShell` left rail, and server-authorized `/admin`, `/teacher`, `/student`, and `/pending` pages.
 - Verified `npx tsc --noEmit` and `npm run build` inside `frontend/` pass with exit code `0`.
+- Added migration [20261213235000_claim_invitation_on_invite_insert.sql](backend/supabase/migrations/20261213235000_claim_invitation_on_invite_insert.sql) (`on_invitation_inserted` trigger on `public.invitations`) and applied to DEV.
+- Verified (rolled back) on DEV: invite-then-signup, signup-then-invite (verified user activates immediately when invited), and invitation for `navdishaeducation@gmail.com` leaves admin untouched.
 
 ## 2026-12-13 — Phase 2 (Step 4): Admin Schools, Invitations & Users (`feat/supabase-auth`)
 - Added `frontend/src/lib/auth/requireAdmin.ts` for server-side admin API authorization (`getUser()` + `profiles` check).
 - Added `/api/admin/schools` (`GET`, `POST`) and `/admin/schools` (`SchoolsManager.tsx`) for creating and listing partner schools.
 - Added `/api/admin/invitations` (`GET`, `POST`, `DELETE`) and `/admin/users` (`UsersAndInvitesManager.tsx`) to invite `teacher`/`student` accounts, revoke pending invitations, list registered users, and send best-effort Resend invite emails (invitation succeeds even if email fails).
 - Verified `npx tsc --noEmit` and `npm run build` inside `frontend/` pass with exit code `0`.
+- Added migration [20261213235000_claim_invitation_on_invite_insert.sql](backend/supabase/migrations/20261213235000_claim_invitation_on_invite_insert.sql) (`on_invitation_inserted` trigger on `public.invitations`) and applied to DEV.
+- Verified (rolled back) on DEV: invite-then-signup, signup-then-invite (verified user activates immediately when invited), and invitation for `navdishaeducation@gmail.com` leaves admin untouched.
