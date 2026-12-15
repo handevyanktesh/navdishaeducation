@@ -15,3 +15,7 @@
 ## ADR-004: No Public Fee, Pricing, or Revenue Content
 - **Decision:** Keep all fee structures, pricing comparisons, and revenue-sharing models off the public website.
 - **Rationale:** Commercial terms are discussed privately during school partnership consultations.
+
+## ADR-005: Collapsible Left Rail (`SideNav`) on Home Page
+- **Decision:** Replace the home page's sticky top navbar with a fixed `72px` collapsible left rail (`SideNav.tsx`) on desktop (`>= 768px`) and a minimal top bar + drawer on mobile (`< 768px`), reserving the `72px` gutter via `body:has([data-home-sidenav])` in `globals.css`.
+- **Rationale:** Aligns navigation ergonomics with the upcoming portal shell without altering home page sections, cards, or `/login` / `/admin` / `/teacher` / `/student` / `/pending` layouts.

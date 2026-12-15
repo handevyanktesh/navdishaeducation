@@ -9,7 +9,17 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 72px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  body:has([data-home-sidenav]) {
+    padding-left: 72px;
+  }
 }
 
 body {

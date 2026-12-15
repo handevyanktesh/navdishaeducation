@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased] — `feat/supabase-auth`
+## [Unreleased] — `feat/home-rail`
+### Added
+- Collapsible `72px` left navigation rail (`SideNav.tsx`) on desktop (`>= 768px`, expanding over content on hover/pin) and minimal top bar + drawer on mobile (`< 768px`), including `Login` (`/login`) and `Create account` (`/signup`) links.
+- Next.js App Router favicon and icons (`favicon.ico` 48×48, `icon.png` 512×512, `apple-icon.png` 180×180) generated from `public/img/logo.jpg`.
+- Ignored `AGENTS.md` and `frontend/AGENTS.md` in `.gitignore`, and removed duplicate Supabase lines in `frontend/.env.example`.
+
+### Changed
+- Replaced the sticky `<header>` in `frontend/src/app/page.tsx` with `<SideNav />` and reserved the `72px` desktop gutter via `body:has([data-home-sidenav])` in `globals.css`.
+
+## `feat/supabase-auth`
 ### Added
 - Database migrations `20261211112000_init_schema_and_rls.sql` and `20261213235000_claim_invitation_on_invite_insert.sql` (`schools`, `profiles`, `invitations`, `enquiries`, single-admin lock, fail-closed role guard, verified-email invitation claim, RLS).
 - Supabase SSR/browser/admin clients and Next.js 16 `proxy.ts`.

@@ -50,3 +50,9 @@
 - Ran full DEV security test suite (DB triggers/constraints/RLS, anonymous REST API checks, and `/admin` + `/api/admin/*` non-admin route checks) and cleaned up all test rows.
 - Created [SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md), [ADMIN_SETUP.md](docs/ADMIN_SETUP.md), and [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
 - Updated [DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [CHANGELOG.md](docs/CHANGELOG.md), and [WORK_LOG.md](docs/WORK_LOG.md).
+
+## 2026-12-15 — Left Rail Navigation & Favicon (`feat/home-rail`)
+- Created `frontend/src/components/SideNav.tsx` (72px desktop left rail expanding over content on hover/pin, minimal mobile top bar + drawer, `Login` & `Create account` links).
+- Updated `frontend/src/app/globals.css` (`body:has([data-home-sidenav])` 72px desktop gutter + responsive `scroll-padding-top`) and swapped `<header>` for `<SideNav />` in `frontend/src/app/page.tsx`.
+- Added `frontend/src/app/favicon.ico` (48×48), `icon.png` (512×512), and `apple-icon.png` (180×180) from `frontend/public/img/logo.jpg`.
+- Added `AGENTS.md` and `frontend/AGENTS.md` to `.gitignore`, cleaned duplicate lines in `frontend/.env.example`, and updated `DECISIONS.md`, `CHANGELOG.md`, `DEVELOPMENT_ROADMAP.md`, and `WORK_LOG.md`.

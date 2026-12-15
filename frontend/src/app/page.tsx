@@ -6,10 +6,8 @@ import {
   CheckCircle2,
   Clock,
   GraduationCap,
-  Menu,
   PhoneCall,
   ShieldCheck,
-  X,
 } from "lucide-react";
 import {
   CHALLENGES,
@@ -28,18 +26,9 @@ import { InteractiveCard } from "@/components/InteractiveCard";
 import { CardDetailModal } from "@/components/CardDetailModal";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CardIcon } from "@/components/IconMapper";
-
-const NAV_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#challenges", label: "Why Integrated" },
-  { href: "#offerings", label: "What We Provide" },
-  { href: "#curriculum", label: "Curriculum" },
-  { href: "#roadmap", label: "Partnership" },
-  { href: "#contact", label: "Contact Us" },
-];
+import { SideNav } from "@/components/SideNav";
 
 export default function HomePage() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCard, setSelectedCard] = useState<CardDetail | null>(null);
   const [preselectedTopic, setPreselectedTopic] = useState<string | undefined>();
 
@@ -51,83 +40,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0f1f4b]">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-        <div className="h-1 w-full bg-gradient-to-r from-[#0f1f4b] via-blue-600 to-emerald-500" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <a href="#home" className="group flex items-center gap-3 shrink-0">
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 shadow-2xs group-hover:border-emerald-300 transition">
-              <img
-                src="/img/logo.jpg"
-                alt="NavDisha Education"
-                className="h-10 sm:h-11 w-auto object-contain rounded-md"
-              />
-            </div>
-            <div className="hidden xl:flex flex-col border-l border-slate-200 pl-3 leading-tight">
-              <span className="text-[11px] font-extrabold tracking-wider text-[#0f1f4b] uppercase">
-                NavDisha Education
-              </span>
-              <span className="text-[10px] font-semibold tracking-wide text-emerald-700">
-                Empowering Schools. Enriching Students.
-              </span>
-            </div>
-          </a>
-
-          <nav className="hidden lg:flex items-center gap-1 rounded-full bg-slate-100/80 border border-slate-200/80 p-1.5 text-xs xl:text-sm font-medium text-slate-600">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="rounded-full px-3.5 py-1.5 hover:bg-white hover:text-[#0f1f4b] hover:shadow-2xs transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white text-sm font-semibold px-5 py-2.5 transition shadow-sm hover:shadow-md"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle Menu"
-              className="lg:hidden rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100"
-            >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 block text-center rounded-full bg-emerald-600 text-white text-sm font-semibold px-5 py-3"
-            >
-              Enquire Now →
-            </a>
-          </div>
-        )}
-      </header>
+      <SideNav />
 
       <main className="flex-1">
         {/* Page 1: Educational Intro Hero (PDF Page 1) + Target Cohort */}
