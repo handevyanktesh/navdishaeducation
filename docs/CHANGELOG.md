@@ -1,10 +1,20 @@
 # Changelog
 
-## [Unreleased] — `chore/restructure`
+## [Unreleased] — `feat/supabase-auth`
+### Added
+- Database migrations `20261211112000_init_schema_and_rls.sql` and `20261213235000_claim_invitation_on_invite_insert.sql` (`schools`, `profiles`, `invitations`, `enquiries`, single-admin lock, fail-closed role guard, verified-email invitation claim, RLS).
+- Supabase SSR/browser/admin clients and Next.js 16 `proxy.ts`.
+- `/login` (Google OAuth + Email/Password + `"Portal opening soon"` fallback), `/signup` (6-digit email OTP), `/forgot-password` (OTP reset), `/auth/callback`, `/auth/signout`.
+- Authenticated `PortalShell` left rail and server-authorized `/admin`, `/teacher`, `/student`, `/pending` pages.
+- Admin management pages & APIs: `/admin/schools`, `/admin/users` (invitations + best-effort Resend emails), `/admin/enquiries`.
+- Launch-safety verification and full DEV security audit (`docs/SECURITY_GUIDE.md`, `docs/ADMIN_SETUP.md`, `docs/DEPLOYMENT_GUIDE.md`).
+
 ### Changed
-- Moved Next.js application (`src/`, `public/`, `img/`, `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `.env.example`, `.env.local`, `next-env.d.ts`) into `frontend/` using `git mv` to preserve history.
+- `/api/enquiry` now persists enquiries to `public.enquiries` via `service_role` independently of Resend email delivery, with a hidden honeypot (`website`) and per-IP rate limiting.
+
+## `chore/restructure`
+### Changed
+- Moved Next.js application into `frontend/` using `git mv` to preserve history.
 
 ### Added
-- Created `backend/` scaffold (`backend/README.md`, `backend/supabase/migrations/.gitkeep`, `backend/supabase/functions/.gitkeep`).
-- Added root `README.md` and `docs/` documentation (`PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `DEVELOPMENT_ROADMAP.md`, `WORK_LOG.md`, `CHANGELOG.md`, `ANTIGRAVITY_GUIDE.md`).
-- Captured baseline screenshots in `docs/baseline/`.
+- Created `backend/` scaffold and root/docs documentation with baseline screenshots.

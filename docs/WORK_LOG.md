@@ -44,3 +44,9 @@
 - Added `/api/admin/enquiries` (`GET`, `PATCH` status limited to `new`/`contacted`/`closed`) and `/admin/enquiries` (`EnquiriesManager.tsx`).
 - Verified on DEV: normal enquiry created DB row + sent email (`email_sent: true`), honeypot enquiry was silently dropped, and anonymous Supabase REST `GET`/`POST` on `enquiries` returned `401`. Cleaned up test row.
 - Verified `npx tsc --noEmit` and `npm run build` inside `frontend/` pass with exit code `0`.
+
+## 2026-12-15 — Phase 2 (Step 6): Launch-Safety Test, DEV Security Audit & Documentation (`feat/supabase-auth`)
+- Ran launch-safety test with all Supabase env vars absent (`RESEND_API_KEY` active): `GET /` (`200`), `GET /login` (`200`, `"Portal opening soon"`), `/admin`, `/teacher`, `/student` (`307` -> `/login`), `POST /api/enquiry` (`200`, Resend email sent).
+- Ran full DEV security test suite (DB triggers/constraints/RLS, anonymous REST API checks, and `/admin` + `/api/admin/*` non-admin route checks) and cleaned up all test rows.
+- Created [SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md), [ADMIN_SETUP.md](docs/ADMIN_SETUP.md), and [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
+- Updated [DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [CHANGELOG.md](docs/CHANGELOG.md), and [WORK_LOG.md](docs/WORK_LOG.md).
