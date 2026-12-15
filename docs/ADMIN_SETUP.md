@@ -50,6 +50,7 @@ Confirm **both** migrations are applied in order:
 
 ## 7. Set Vercel Production Environment Variables & Redeploy
 In **Vercel → Project Settings → Environment Variables** (scope: **Production**):
+- `NEXT_PUBLIC_SITE_URL` (`https://www.navdishaeducation.com`)
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
