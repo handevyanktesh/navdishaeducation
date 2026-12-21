@@ -64,8 +64,8 @@ export function PortalShell({
 
   return (
     <div className="min-h-screen bg-[#f3f7fc] flex flex-col md:flex-row">
-      {/* Left Rail */}
-      <aside className="w-full md:w-64 shrink-0 bg-[#0f1f4b] text-white flex flex-col justify-between">
+      {/* Left Rail (fixed full height on desktop) */}
+      <aside className="w-full md:w-64 md:fixed md:inset-y-0 md:left-0 md:h-screen md:overflow-y-auto shrink-0 bg-[#0f1f4b] text-white flex flex-col justify-between z-30">
         <div>
           <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5">
@@ -139,7 +139,7 @@ export function PortalShell({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 sm:p-8 lg:p-10">{children}</main>
+      <main className="flex-1 md:pl-64 p-6 sm:p-8 lg:p-10">{children}</main>
     </div>
   );
 }
