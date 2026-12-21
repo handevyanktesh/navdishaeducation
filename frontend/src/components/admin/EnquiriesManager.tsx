@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Mail, Phone } from "lucide-react";
+import { AlertCircle, AlertTriangle, CheckCircle2, Mail, Phone, Trash2 } from "lucide-react";
 
 export interface EnquiryRow {
   id: string;
@@ -30,10 +30,18 @@ export function EnquiriesManager({ initialEnquiries }: { initialEnquiries: Enqui
   const [enquiries, setEnquiries] = useState<EnquiryRow[]>(initialEnquiries);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [warning, setWarning] = useState("");
+  const [success, setSuccess] = useState("");
+
+  function clearFeedback() {
+    setError("");
+    setWarning("");
+    setSuccess("");
+  }
 
   async function handleStatusChange(id: string, status: EnquiryRow["status"]) {
     setUpdatingId(id);
-    setError("");
+    clearFeedback();
 
     try {
       const res = await fetch("/api/admin/enquiries", {
@@ -44,6 +52,7 @@ export function EnquiriesManager({ initialEnquiries }: { initialEnquiries: Enqui
 
       const data = (await res.json()) as {
         enquiry?: { id: string; status: EnquiryRow["status"] };
+        warning?: string;
         error?: string;
       };
 
@@ -55,8 +64,41 @@ export function EnquiriesManager({ initialEnquiries }: { initialEnquiries: Enqui
       setEnquiries((prev) =>
         prev.map((row) => (row.id === id ? { ...row, status: data.enquiry!.status } : row))
       );
+      if (data.warning) setWarning(data.warning);
+      setSuccess(`Updated enquiry status to "${status}".`);
     } catch {
       setError("Network error while updating enquiry status.");
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
+  async function handleDelete(item: EnquiryRow) {
+    if (!window.confirm(`Delete enquiry from ${item.school_name} (${item.email})?`)) return;
+
+    setUpdatingId(item.id);
+    clearFeedback();
+
+    try {
+      const res = await fetch(`/api/admin/enquiries?id=${encodeURIComponent(item.id)}`, {
+        method: "DELETE",
+      });
+      const data = (await res.json()) as {
+        success?: boolean;
+        warning?: string;
+        error?: string;
+      };
+
+      if (!res.ok) {
+        setError(data.error || "Could not delete enquiry.");
+        return;
+      }
+
+      setEnquiries((prev) => prev.filter((row) => row.id !== item.id));
+      if (data.warning) setWarning(data.warning);
+      setSuccess(`Deleted enquiry from ${item.school_name}.`);
+    } catch {
+      setError("Network error while deleting enquiry.");
     } finally {
       setUpdatingId(null);
     }
@@ -68,6 +110,18 @@ export function EnquiriesManager({ initialEnquiries }: { initialEnquiries: Enqui
         <div className="flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
+        </div>
+      )}
+      {warning && (
+        <div className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800">
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>{warning}</span>
+        </div>
+      )}
+      {success && (
+        <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{success}</span>
         </div>
       )}
 
@@ -124,6 +178,15 @@ export function EnquiriesManager({ initialEnquiries }: { initialEnquiries: Enqui
                     <option value="contacted">contacted</option>
                     <option value="closed">closed</option>
                   </select>
+                  <button
+                    type="button"
+                    disabled={updatingId === item.id}
+                    onClick={() => handleDelete(item)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-rose-200 hover:bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Delete</span>
+                  </button>
                 </div>
               </div>
 
