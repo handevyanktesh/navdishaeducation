@@ -163,7 +163,7 @@ export async function PortalShell({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-64 p-6 sm:p-8 lg:p-10">{children}</main>
+      <main className="flex-1 min-w-0 md:ml-64 p-6 sm:p-8 lg:p-10">{children}</main>
     </div>
   );
 }
