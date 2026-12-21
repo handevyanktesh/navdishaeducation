@@ -25,3 +25,7 @@ npx supabase migration list --linked
 
 - Always test migrations on **DEV** first before linking and pushing to **Production**.
 - Never edit an already-applied migration file; create a new timestamped migration file instead.
+
+## Live Database Sync Note (`feat/admin-management`)
+- Migrations `20261221101500_fix_invitation_claim_order.sql` and `20261221103500_admin_management_and_private_details.sql` are **already applied** to the live Supabase project (`xjvwkvoayallnmjqdvpw`).
+- Matching application code is on branch `feat/admin-management` (commit `1bd5300` and subsequent docs commit).

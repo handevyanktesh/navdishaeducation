@@ -56,3 +56,9 @@
 - Updated `frontend/src/app/globals.css` (`body:has([data-home-sidenav])` 72px desktop gutter + responsive `scroll-padding-top`) and swapped `<header>` for `<SideNav />` in `frontend/src/app/page.tsx`.
 - Added `frontend/src/app/favicon.ico` (48×48), `icon.png` (512×512), and `apple-icon.png` (180×180) from `frontend/public/img/logo.jpg`.
 - Added `AGENTS.md` and `frontend/AGENTS.md` to `.gitignore`, cleaned duplicate lines in `frontend/.env.example`, and updated `DECISIONS.md`, `CHANGELOG.md`, `DEVELOPMENT_ROADMAP.md`, and `WORK_LOG.md`.
+
+## 2026-12-21 — Admin Management, Gender Privacy, Audit Logs & Delete Guards (`feat/admin-management`)
+- Committed staged mobile foundation files on `feat/mobile-foundation` (`908177b`) and carried web changes onto `feat/admin-management` (`ded9c38`).
+- Authored and applied `20261221103500_admin_management_and_private_details.sql` (`'rejected'` status, `user_private_details`, `audit_logs`, `handle_auth_user_created` gender capture preserving claim order, and delete-safety triggers on `schools` and `profiles`).
+- Implemented Stage 3 (`/signup` gender field, `/pending` profile completion & rejected state) and Stage 4 (`/admin/users`, `/admin/invitations`, `/admin/schools`, `/admin/enquiries`, `/admin/audit-logs`, `PortalShell` pending badge, `recordAuditLog`).
+- Verified `npx tsc --noEmit`, `npm run build`, and Stage 5 DB/HTTP security checks with `TEST-` accounts (all cleaned up; baseline counts and admin profile verified unchanged).

@@ -14,7 +14,7 @@
 
 ## Phase 3 — Courses, Lessons, Materials & Tests (Next)
 - Build course/subject management, lesson modules, study materials, and assessment/test workflows for teachers and students.
-- Block deleting a school that still has users (`profiles`) or `invitations`.
+- ~~Block deleting a school that still has users (`profiles`) or `invitations`~~ (Done on `feat/admin-management`).
 - Add ESLint flat config (`eslint.config.mjs`) so `npm run lint` passes.
 - Enable Supabase Auth leaked password protection (HaveIBeenPwned) if the plan allows it.
 

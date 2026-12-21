@@ -19,3 +19,7 @@
 ## ADR-005: Collapsible Left Rail (`SideNav`) on Home Page
 - **Decision:** Replace the home page's sticky top navbar with a fixed `72px` collapsible left rail (`SideNav.tsx`) on desktop (`>= 768px`) and a minimal top bar + drawer on mobile (`< 768px`), reserving the `72px` gutter via `body:has([data-home-sidenav])` in `globals.css`.
 - **Rationale:** Aligns navigation ergonomics with the upcoming portal shell without altering home page sections, cards, or `/login` / `/admin` / `/teacher` / `/student` / `/pending` layouts.
+
+## ADR-006: Private User Details (`gender`), Audit Logs, and Delete-Safety Guards
+- **Decision:** Store `gender` in a separate `public.user_private_details` table (self-access + admin-only read via RLS, column-level `UPDATE (gender)`), add `public.audit_logs` (admin read-only via RLS, service-role insert), add `'rejected'` to `profiles.status`, and enforce `BEFORE DELETE` triggers on `schools` (if referenced) and `profiles` (`role = 'admin'`).
+- **Rationale:** Keeps sensitive personal attributes isolated from general profile queries, gives admins an immutable activity trail, and prevents accidental deletion of active schools or the sole admin account.

@@ -51,3 +51,23 @@ Tested against `next dev -p 3005` with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_
 | `pending` user calling `/api/admin/*` (`GET`/`POST`/`PATCH`) | Rejected `403` | **Passed** |
 | Unauthenticated / non-admin request to `/admin*` & `/api/admin/*` | Redirected `307 /login` / Rejected `401` | **Passed** |
 | Enquiry with honeypot `website` filled | Silently dropped (`{success:true,id:null}`, 0 DB rows) | **Passed** |
+
+---
+
+## Stage 5 Admin Management & Privacy Verification (`feat/admin-management`)
+
+All checks ran against the live Supabase database using temporary `TEST-` accounts that were deleted immediately after verification (admin row `e52d9abc-bd1f-4a27-9053-9a464a017be1` and all existing data verified unchanged before and after):
+
+| Test Case | Expected | Observed Result |
+|---|---|---|
+| Non-admin calling all 13 `/api/admin/*` endpoints (`users`, `invitations`, `schools`, `enquiries`) | `403` | **Passed (13/13 returned 403)** |
+| `rejected` user accessing `/admin`, `/admin/users`, `/teacher`, `/student` | Redirect `307 /pending` | **Passed** |
+| `rejected` user viewing `/pending` | `"Access Not Approved"` displayed | **Passed** |
+| Signup metadata `gender = 'male'` | Inserts `user_private_details` row | **Passed** |
+| Signup metadata `gender = 'invalid_xyz'` | Signup succeeds; 0 `user_private_details` rows | **Passed** |
+| Teacher reading `user_private_details` via RLS | Sees only own row; cannot read student's gender | **Passed** |
+| Teacher reading `audit_logs` via RLS | 0 rows returned | **Passed** |
+| Deleting school referenced by `profiles` / `invitations` | Blocked by `schools_prevent_delete_if_referenced` trigger & `DELETE /api/admin/schools` (`409`) | **Passed** |
+| Deleting `auth.users` row | Cascades to `profiles` and `user_private_details` | **Passed** |
+| Admin profile delete protection | `profiles_prevent_admin_delete` trigger confirmed via `pg_get_triggerdef` + `403` in API | **Passed** |
+| `audit_logs` insert via service role | Row written cleanly | **Passed** |
