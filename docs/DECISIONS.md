@@ -19,3 +19,8 @@
 ## ADR-005: Collapsible Left Rail (`SideNav`) on Home Page
 - **Decision:** Replace the home page's sticky top navbar with a fixed `72px` collapsible left rail (`SideNav.tsx`) on desktop (`>= 768px`) and a minimal top bar + drawer on mobile (`< 768px`), reserving the `72px` gutter via `body:has([data-home-sidenav])` in `globals.css`.
 - **Rationale:** Aligns navigation ergonomics with the upcoming portal shell without altering home page sections, cards, or `/login` / `/admin` / `/teacher` / `/student` / `/pending` layouts.
+
+## ADR-006: Android Mobile App (`mobile/`) in Monorepo with `packages/contracts`
+- **Decision:** Add an Android app ("Navdisha Education", `com.navdishaeducation.app`) built with React Native + Expo + Expo Router + TypeScript in `mobile/`, sharing the same Supabase project as `frontend/`. Shared types and constants live in `packages/contracts/` (pure TypeScript, zero dependencies). `mobile/` and `frontend/` must never import from each other.
+- **v1 Scope & Security:** Mobile v1 supports invited, active students and teachers only (`status = 'active'` and `role IN ('student', 'teacher')`) via email + password sign-in only (no sign-up, Google OAuth, or OTP signup; admin stays on web). `SUPABASE_SERVICE_ROLE_KEY` is strictly forbidden in `mobile/`.
+- **Web Adoption Deferred:** Adopting `packages/contracts` in `frontend/` is deferred to a later, separate step that must be verified on a Vercel preview deployment first (since Vercel's Root Directory is `frontend`).
