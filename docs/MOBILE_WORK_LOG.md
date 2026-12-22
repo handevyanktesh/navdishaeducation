@@ -1,5 +1,12 @@
 # Mobile Work Log
 
+## 2026-12-22 — Sync `main`, `rejected` Status, Fail-Closed Contracts, Status/Admin Screens & EAS Config (`feat/mobile-foundation`)
+- **Git Sync:** Committed WIP Phase 1 scaffolding (`0dfa4c5`), merged `main` (`550c434`) to bring in `feat/admin-management` migrations (`20261221101500` & `20261221103500`), and resolved `docs/DECISIONS.md` by renumbering the mobile ADR to `ADR-007`.
+- **Contracts:** Added `"rejected"` to `USER_STATUSES` and added pure fail-closed `getMobileAccessOutcome(profile)` in `packages/contracts/src/index.ts`, with 7 unit tests in `packages/contracts/src/index.test.ts` (`npm test` in `packages/contracts/`).
+- **Mobile App:** Updated `slug` to `"navdisha-education"`, derived placeholder icons/splash from the website logo, centralized website URLs in `mobile/src/config/links.ts`, added `AppState` foreground re-check in `AuthContext.tsx`, and added `status.tsx` (pending/rejected/suspended staying signed in) and `admin-web.tsx`.
+- **EAS & Docs:** Added `mobile/eas.json` (`preview` APK, `production` AAB), updated `mobile/.gitignore` for keystores, documented manual EAS setup in `mobile/README.md`, and updated `docs/MOBILE_ARCHITECTURE.md` and `docs/MOBILE_ROADMAP.md`.
+- **Verification:** `npm test` in `packages/contracts/` (7/7 passed), `tsc --noEmit` in `mobile/` (passed), `npx expo-doctor` (20/20 passed), and `npx expo export --platform android` (passed).
+
 ## 2026-12-21 — Phase 1: Expo Foundation & Auth Gate (`feat/mobile-foundation`)
 - **Expo App:** Initialized Expo SDK 58 (`default@sdk-58`, TypeScript + Expo Router) in `mobile/` with Android-only config (`name: "Navdisha Education"`, `slug: "navdisha"`, `android.package: "com.navdishaeducation.app"`, `versionCode: 1`, `scheme: "navdisha"`, `portrait`).
 - **Supabase & Storage:** Installed `@supabase/supabase-js`, `react-native-url-polyfill`, `expo-secure-store`, `@react-native-async-storage/async-storage`, and `@tanstack/react-query`. Implemented chunked `expo-secure-store` adapter (`mobile/src/lib/supabase/storage.ts`), startup env validation (`mobile/src/lib/supabase/env.ts`), and Supabase client (`autoRefreshToken: true`, `detectSessionInUrl: false`).

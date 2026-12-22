@@ -8,15 +8,15 @@
 
 ## Phase 1: Foundation (Expo Setup)
 - [x] Initialize Expo + TypeScript + Expo Router inside `mobile/`.
-- [x] Configure `app.json` (`name: "Navdisha Education"`, `android.package: "com.navdishaeducation.app"`, `slug: "navdisha"`, `scheme: "navdisha"`).
-- [x] Wire `@navdisha/contracts` into `mobile/` via Metro `watchFolders` and `extraNodeModules`.
+- [x] Configure `app.json` (`name: "Navdisha Education"`, `android.package: "com.navdishaeducation.app"`, `slug: "navdisha-education"`, `scheme: "navdisha"`).
+- [x] Wire `@navdisha/contracts` into `mobile/` via Metro `watchFolders` and `extraNodeModules`, with fail-closed `getMobileAccessOutcome` unit tests.
 - [x] Set up `supabase-js` client with chunked `expo-secure-store` storage adapter and `EXPO_PUBLIC_*` env validation.
-- [x] Configure TanStack Query provider and base navigation shell.
+- [x] Configure TanStack Query provider, EAS build profiles (`eas.json`), and base navigation shell.
 
 ## Phase 2: Sign-In & Access Gate
 - [x] Build email + password sign-in screen (no sign-up, no Google OAuth, no OTP).
-- [x] Implement launch / session-restore / auth-state-change / post-sign-in `public.profiles` check (`isApprovedMobileUser`).
-- [x] Handle denied states cleanly (pending, suspended, admin-on-web, network error) with automatic `signOut()` where appropriate.
+- [x] Implement launch / session-restore / auth-state-change / foreground (`AppState`) `public.profiles` check (`getMobileAccessOutcome`).
+- [x] Handle denied/non-active states cleanly (`status` screen for `pending`/`rejected`/`suspended`, `admin-web` screen for `admin`, `verify_error` screen for query errors/missing profile).
 - [x] Add sign-out action and placeholder Student/Teacher home screens (`full_name`, `role`, `school`).
 
 ## Phase 3: Student & Teacher Features

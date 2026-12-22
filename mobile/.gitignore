@@ -9,14 +9,16 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native & keystores
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
 *.mobileprovision
+credentials.json
 
 # Metro
 .metro-health-check*

@@ -1,25 +1,35 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isApprovedMobileUser, type MobileAllowedRole, type UserProfile } from "@navdisha/contracts";
-
-export const NOT_ACTIVE_MESSAGE =
-  "Your account isn't active for the app yet. Please register or complete verification on navdishaeducation.com.";
+import {
+  getMobileAccessOutcome,
+  type MobileAccessOutcome,
+  type UserProfile,
+} from "@navdisha/contracts";
 
 export const VERIFY_ERROR_MESSAGE =
   "Could not verify your account right now. Please check your connection and try again.";
 
-export interface MobileApprovedProfile {
-  role: MobileAllowedRole;
-  status: "active";
-  school_id: string | null;
+export interface MobileProfileSummary {
+  id: string;
   full_name: string;
+  role: UserProfile["role"];
+  status: UserProfile["status"];
+  school_id: string | null;
   schoolName: string | null;
 }
 
 export type AccessGateResult =
-  | { allowed: true; profile: MobileApprovedProfile }
-  | { allowed: false; reason: "unapproved" | "error"; message: string };
+  | {
+      ok: true;
+      outcome: Exclude<MobileAccessOutcome, "missing">;
+      profile: MobileProfileSummary;
+    }
+  | {
+      ok: false;
+      outcome: "missing";
+      message: string;
+    };
 
-type MinimalProfileRow = Pick<UserProfile, "role" | "status" | "school_id" | "full_name">;
+type MinimalProfileRow = Pick<UserProfile, "id" | "full_name" | "role" | "status" | "school_id">;
 
 export async function verifyMobileAccess(
   supabase: SupabaseClient,
@@ -27,29 +37,29 @@ export async function verifyMobileAccess(
 ): Promise<AccessGateResult> {
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("role, status, school_id, full_name")
+    .select("id, full_name, role, status, school_id")
     .eq("id", userId)
     .maybeSingle<MinimalProfileRow>();
 
   if (error) {
     return {
-      allowed: false,
-      reason: "error",
+      ok: false,
+      outcome: "missing",
       message: VERIFY_ERROR_MESSAGE,
     };
   }
 
-  if (!isApprovedMobileUser(profile)) {
-    await supabase.auth.signOut();
+  const outcome = getMobileAccessOutcome(profile);
+  if (outcome === "missing" || !profile) {
     return {
-      allowed: false,
-      reason: "unapproved",
-      message: NOT_ACTIVE_MESSAGE,
+      ok: false,
+      outcome: "missing",
+      message: VERIFY_ERROR_MESSAGE,
     };
   }
 
   let schoolName: string | null = null;
-  if (profile.school_id) {
+  if ((outcome === "student" || outcome === "teacher") && profile.school_id) {
     const { data: school } = await supabase
       .from("schools")
       .select("name")
@@ -59,12 +69,14 @@ export async function verifyMobileAccess(
   }
 
   return {
-    allowed: true,
+    ok: true,
+    outcome,
     profile: {
-      role: profile.role,
-      status: "active",
-      school_id: profile.school_id,
+      id: profile.id,
       full_name: profile.full_name,
+      role: profile.role,
+      status: profile.status,
+      school_id: profile.school_id,
       schoolName,
     },
   };

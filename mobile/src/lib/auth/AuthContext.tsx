@@ -1,107 +1,124 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { AppState } from "react-native";
+import type { MobileAccessOutcome } from "@navdisha/contracts";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import {
   verifyMobileAccess,
-  type MobileApprovedProfile,
+  type MobileProfileSummary,
   VERIFY_ERROR_MESSAGE,
 } from "@/lib/auth/accessGate";
 
-export type AuthStateStatus =
+export type AuthGateState =
   | "loading"
   | "config_error"
   | "signed_out"
   | "verify_error"
-  | "authenticated";
+  | "resolved";
 
 interface AuthContextValue {
-  status: AuthStateStatus;
+  gateState: AuthGateState;
+  outcome: MobileAccessOutcome | null;
   missingEnv: string[];
-  profile: MobileApprovedProfile | null;
+  profile: MobileProfileSummary | null;
   email: string | null;
-  gateMessage: string | null;
+  errorMessage: string | null;
   signIn: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   signOut: () => Promise<void>;
-  retryVerification: () => Promise<void>;
+  recheckAccess: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const env = getSupabaseEnv();
-  const [status, setStatus] = useState<AuthStateStatus>(env.ok ? "loading" : "config_error");
-  const [profile, setProfile] = useState<MobileApprovedProfile | null>(null);
+  const [gateState, setGateState] = useState<AuthGateState>(env.ok ? "loading" : "config_error");
+  const [outcome, setOutcome] = useState<MobileAccessOutcome | null>(null);
+  const [profile, setProfile] = useState<MobileProfileSummary | null>(null);
   const [email, setEmail] = useState<string | null>(null);
-  const [gateMessage, setGateMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const appStateRef = useRef<string | null | undefined>(AppState.currentState);
 
   const evaluateUser = useCallback(async (userId: string, userEmail: string | null) => {
     const supabase = getSupabaseClient();
     if (!supabase) {
-      setStatus("config_error");
+      setGateState("config_error");
       return false;
     }
 
     const result = await verifyMobileAccess(supabase, userId);
-    if (result.allowed) {
+    if (result.ok) {
       setProfile(result.profile);
+      setOutcome(result.outcome);
       setEmail(userEmail);
-      setGateMessage(null);
-      setStatus("authenticated");
+      setErrorMessage(null);
+      setGateState("resolved");
       return true;
     }
 
     setProfile(null);
-    setEmail(null);
-    setGateMessage(result.message);
-    setStatus(result.reason === "error" ? "verify_error" : "signed_out");
+    setOutcome("missing");
+    setEmail(userEmail);
+    setErrorMessage(result.message);
+    setGateState("verify_error");
     return false;
   }, []);
 
-  const checkCurrentSession = useCallback(async () => {
-    const supabase = getSupabaseClient();
-    if (!supabase) {
-      setStatus("config_error");
-      return;
-    }
-
-    setStatus("loading");
-    try {
-      const { data, error } = await supabase.auth.getSession();
-      if (error || !data.session?.user) {
-        setProfile(null);
-        setEmail(null);
-        setStatus("signed_out");
+  const checkCurrentSession = useCallback(
+    async (showLoading = true) => {
+      const supabase = getSupabaseClient();
+      if (!supabase) {
+        setGateState("config_error");
         return;
       }
 
-      await evaluateUser(data.session.user.id, data.session.user.email ?? null);
-    } catch {
-      setProfile(null);
-      setEmail(null);
-      setGateMessage(VERIFY_ERROR_MESSAGE);
-      setStatus("verify_error");
-    }
-  }, [evaluateUser]);
+      if (showLoading) {
+        setGateState("loading");
+      }
+
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data.session?.user) {
+          setProfile(null);
+          setOutcome(null);
+          setEmail(null);
+          setErrorMessage(null);
+          setGateState("signed_out");
+          return;
+        }
+
+        await evaluateUser(data.session.user.id, data.session.user.email ?? null);
+      } catch {
+        setProfile(null);
+        setOutcome("missing");
+        setErrorMessage(VERIFY_ERROR_MESSAGE);
+        setGateState("verify_error");
+      }
+    },
+    [evaluateUser]
+  );
 
   useEffect(() => {
     if (!env.ok) {
-      setStatus("config_error");
+      setGateState("config_error");
       return;
     }
 
     const supabase = getSupabaseClient();
     if (!supabase) {
-      setStatus("config_error");
+      setGateState("config_error");
       return;
     }
 
-    void checkCurrentSession();
+    void checkCurrentSession(true);
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT" || !session?.user) {
         setProfile(null);
+        setOutcome(null);
         setEmail(null);
-        setStatus("signed_out");
+        setErrorMessage(null);
+        setGateState("signed_out");
         return;
       }
 
@@ -110,8 +127,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
+    const appStateSub = AppState.addEventListener("change", (nextState) => {
+      const wasBackground = Boolean(appStateRef.current?.match(/inactive|background/));
+      appStateRef.current = nextState;
+      if (wasBackground && nextState === "active") {
+        void checkCurrentSession(false);
+      }
+    });
+
     return () => {
       subscription.subscription.unsubscribe();
+      appStateSub.remove();
     };
   }, [env.ok, checkCurrentSession, evaluateUser]);
 
@@ -122,7 +148,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: "App configuration is incomplete." };
       }
 
-      setGateMessage(null);
+      setErrorMessage(null);
       const { data, error } = await supabase.auth.signInWithPassword({
         email: rawEmail.trim(),
         password,
@@ -135,22 +161,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         };
       }
 
-      const result = await verifyMobileAccess(supabase, data.user.id);
-      if (!result.allowed) {
-        setProfile(null);
-        setEmail(null);
-        setGateMessage(result.message);
-        setStatus(result.reason === "error" ? "verify_error" : "signed_out");
-        return { ok: false, error: result.message };
+      const ok = await evaluateUser(data.user.id, data.user.email ?? null);
+      if (!ok) {
+        return { ok: false, error: VERIFY_ERROR_MESSAGE };
       }
 
-      setProfile(result.profile);
-      setEmail(data.user.email ?? null);
-      setGateMessage(null);
-      setStatus("authenticated");
       return { ok: true };
     },
-    []
+    [evaluateUser]
   );
 
   const signOut = useCallback(async () => {
@@ -159,22 +177,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await supabase.auth.signOut();
     }
     setProfile(null);
+    setOutcome(null);
     setEmail(null);
-    setGateMessage(null);
-    setStatus("signed_out");
+    setErrorMessage(null);
+    setGateState("signed_out");
   }, []);
 
   return (
     <AuthContext.Provider
       value={{
-        status,
+        gateState,
+        outcome,
         missingEnv: env.ok ? [] : env.missing,
         profile,
         email,
-        gateMessage,
+        errorMessage,
         signIn,
         signOut,
-        retryVerification: checkCurrentSession,
+        recheckAccess: () => checkCurrentSession(false),
       }}
     >
       {children}

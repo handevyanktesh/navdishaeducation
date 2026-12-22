@@ -12,21 +12,19 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { WEBSITE_URLS } from "@/config/links";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { colors, radii, spacing } from "@/theme";
 
-const SIGNUP_URL = "https://www.navdishaeducation.com/signup";
-const FORGOT_PASSWORD_URL = "https://www.navdishaeducation.com/forgot-password";
-
 export default function SignInScreen() {
-  const { signIn, gateMessage } = useAuth();
+  const { signIn, errorMessage } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const displayError = formError ?? gateMessage;
+  const displayError = formError ?? errorMessage;
 
   async function handleSubmit() {
     const trimmedEmail = email.trim();
@@ -100,7 +98,7 @@ export default function SignInScreen() {
             <View style={styles.fieldGroup}>
               <View style={styles.labelRow}>
                 <Text style={styles.label}>Password</Text>
-                <Pressable onPress={() => void openWebsite(FORGOT_PASSWORD_URL)} hitSlop={8}>
+                <Pressable onPress={() => void openWebsite(WEBSITE_URLS.forgotPassword)} hitSlop={8}>
                   <Text style={styles.linkText}>Forgot password?</Text>
                 </Pressable>
               </View>
@@ -142,8 +140,8 @@ export default function SignInScreen() {
 
           <View style={styles.footer}>
             <Text style={styles.footerText}>New to Navdisha Education? </Text>
-            <Pressable onPress={() => void openWebsite(SIGNUP_URL)} hitSlop={8}>
-              <Text style={styles.linkText}>Create account on website</Text>
+            <Pressable onPress={() => void openWebsite(WEBSITE_URLS.signup)} hitSlop={8}>
+              <Text style={styles.linkText}>Create account</Text>
             </Pressable>
           </View>
         </ScrollView>

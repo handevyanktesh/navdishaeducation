@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { MobileAccessOutcome } from "@navdisha/contracts";
 import { AuthProvider, useAuth } from "@/lib/auth/AuthContext";
 import { colors, radii, spacing } from "@/theme";
 
@@ -15,30 +16,39 @@ const queryClient = new QueryClient({
   },
 });
 
+const OUTCOME_ROUTES: Record<Exclude<MobileAccessOutcome, "missing">, string> = {
+  student: "student",
+  teacher: "teacher",
+  pending: "status",
+  rejected: "status",
+  suspended: "status",
+  admin: "admin-web",
+};
+
 function RootNavigator() {
-  const { status, missingEnv, profile, gateMessage, retryVerification, signOut } = useAuth();
+  const { gateState, outcome, missingEnv, errorMessage, recheckAccess, signOut } = useAuth();
   const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
     const currentRoute = segments[0] ?? "";
 
-    if (status === "signed_out") {
+    if (gateState === "signed_out") {
       if (currentRoute !== "sign-in") {
         router.replace("/sign-in");
       }
       return;
     }
 
-    if (status === "authenticated" && profile) {
-      const target = profile.role === "teacher" ? "teacher" : "student";
+    if (gateState === "resolved" && outcome && outcome !== "missing") {
+      const target = OUTCOME_ROUTES[outcome];
       if (currentRoute !== target) {
-        router.replace(`/${target}`);
+        router.replace(`/${target}` as "/student" | "/teacher" | "/status" | "/admin-web");
       }
     }
-  }, [status, profile, segments, router]);
+  }, [gateState, outcome, segments, router]);
 
-  if (status === "config_error") {
+  if (gateState === "config_error") {
     return (
       <View style={styles.centerContainer}>
         <View style={styles.card}>
@@ -62,26 +72,26 @@ function RootNavigator() {
     );
   }
 
-  if (status === "verify_error") {
+  if (gateState === "verify_error") {
     return (
       <View style={styles.centerContainer}>
         <View style={styles.card}>
-          <Text style={styles.errorTitle}>Verification Unavailable</Text>
+          <Text style={styles.errorTitle}>Could Not Verify Your Account</Text>
           <Text style={styles.bodyText}>
-            {gateMessage ?? "Could not verify your account right now. Please try again."}
+            {errorMessage ?? "Could not verify your account right now. Please try again."}
           </Text>
-          <Pressable style={styles.primaryButton} onPress={() => void retryVerification()}>
-            <Text style={styles.primaryButtonText}>Try Again</Text>
+          <Pressable style={styles.primaryButton} onPress={() => void recheckAccess()}>
+            <Text style={styles.primaryButtonText}>Retry</Text>
           </Pressable>
           <Pressable style={styles.secondaryButton} onPress={() => void signOut()}>
-            <Text style={styles.secondaryButtonText}>Back to Sign In</Text>
+            <Text style={styles.secondaryButtonText}>Sign Out</Text>
           </Pressable>
         </View>
       </View>
     );
   }
 
-  if (status === "loading") {
+  if (gateState === "loading") {
     return (
       <View style={styles.splashContainer}>
         <Text style={styles.splashTitle}>Navdisha Education</Text>
@@ -97,6 +107,8 @@ function RootNavigator() {
       <Stack.Screen name="sign-in" />
       <Stack.Screen name="student" />
       <Stack.Screen name="teacher" />
+      <Stack.Screen name="status" />
+      <Stack.Screen name="admin-web" />
     </Stack>
   );
 }
@@ -105,7 +117,7 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <StatusBar style="auto" />
+        <StatusBar style="dark" />
         <RootNavigator />
       </AuthProvider>
     </QueryClientProvider>
