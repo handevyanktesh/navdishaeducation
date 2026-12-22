@@ -7,17 +7,17 @@
 - [x] Document mobile architecture, roadmap, decisions, and agent rules.
 
 ## Phase 1: Foundation (Expo Setup)
-- [ ] Initialize Expo + TypeScript + Expo Router inside `mobile/`.
-- [ ] Configure `app.json` / `app.config.ts` (`name: "Navdisha Education"`, `android.package: "com.navdishaeducation.app"`).
-- [ ] Wire `@navdisha/contracts` into `mobile/`.
-- [ ] Set up `supabase-js` client with `expo-secure-store` storage adapter and `EXPO_PUBLIC_*` env validation.
-- [ ] Configure TanStack Query provider and base navigation shell.
+- [x] Initialize Expo + TypeScript + Expo Router inside `mobile/`.
+- [x] Configure `app.json` (`name: "Navdisha Education"`, `android.package: "com.navdishaeducation.app"`, `slug: "navdisha"`, `scheme: "navdisha"`).
+- [x] Wire `@navdisha/contracts` into `mobile/` via Metro `watchFolders` and `extraNodeModules`.
+- [x] Set up `supabase-js` client with chunked `expo-secure-store` storage adapter and `EXPO_PUBLIC_*` env validation.
+- [x] Configure TanStack Query provider and base navigation shell.
 
 ## Phase 2: Sign-In & Access Gate
-- [ ] Build email + password sign-in screen (no sign-up, no Google OAuth, no OTP).
-- [ ] Implement launch / session-restore / post-sign-in `public.profiles` check (`isApprovedMobileUser`).
-- [ ] Handle denied states cleanly (pending, suspended, admin-on-web, network error) with automatic `signOut()` where appropriate.
-- [ ] Add sign-out action and basic profile header (`full_name`, `role`).
+- [x] Build email + password sign-in screen (no sign-up, no Google OAuth, no OTP).
+- [x] Implement launch / session-restore / auth-state-change / post-sign-in `public.profiles` check (`isApprovedMobileUser`).
+- [x] Handle denied states cleanly (pending, suspended, admin-on-web, network error) with automatic `signOut()` where appropriate.
+- [x] Add sign-out action and placeholder Student/Teacher home screens (`full_name`, `role`, `school`).
 
 ## Phase 3: Student & Teacher Features
 - [ ] Define and migrate Supabase content tables with strict RLS restricted to active students/teachers and scoped by `school_id`.
