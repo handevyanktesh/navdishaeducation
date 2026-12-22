@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased] — `feat/home-rail`
+## [Unreleased] — `feat/admin-management`
+### Added
+- Migrations `20261221101500_fix_invitation_claim_order.sql` and `20261221103500_admin_management_and_private_details.sql` (`user_private_details`, `audit_logs`, `'rejected'` profile status, `schools`/`profiles` delete-guard triggers).
+- Required Gender field on `/signup` and `"Complete your profile"` form + rejected access screen on `/pending`.
+- Pending approvals section + sidebar badge, user edit/suspend/reactivate/delete (with server-side email confirmation), pending invitation edit & any-invitation delete, school edit & safe delete, enquiry delete, and `/admin/audit-logs` viewer.
+- Server-side `recordAuditLog` helper for all admin write actions.
+
+## `feat/home-rail`
 ### Added
 - Collapsible `72px` left navigation rail (`SideNav.tsx`) on desktop (`>= 768px`, expanding over content on hover/pin) and minimal top bar + drawer on mobile (`< 768px`), including `Login` (`/login`) and `Create account` (`/signup`) links.
 - Next.js App Router favicon and icons (`favicon.ico` 48×48, `icon.png` 512×512, `apple-icon.png` 180×180) generated from `public/img/logo.jpg`.

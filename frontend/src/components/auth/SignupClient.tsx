@@ -6,10 +6,18 @@ import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, Loader2, ShieldCheck, UserPlus } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
+const GENDER_OPTIONS = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+  { value: "other", label: "Other" },
+  { value: "prefer_not_to_say", label: "Prefer not to say" },
+] as const;
+
 export function SignupClient() {
   const router = useRouter();
   const [step, setStep] = useState<"register" | "verify">("register");
   const [fullName, setFullName] = useState("");
+  const [gender, setGender] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -24,6 +32,11 @@ export function SignupClient() {
     e.preventDefault();
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
+
+    if (!GENDER_OPTIONS.some((opt) => opt.value === gender)) {
+      setError("Please select your gender.");
+      return;
+    }
 
     if (password.length < 8) {
       setError("Password must be at least 8 characters long.");
@@ -46,6 +59,7 @@ export function SignupClient() {
       options: {
         data: {
           full_name: fullName.trim(),
+          gender,
         },
       },
     });
@@ -208,6 +222,26 @@ export function SignupClient() {
           placeholder="e.g. Priya Deshmukh"
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
         />
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-slate-600 mb-1.5">Gender</label>
+        <select
+          required
+          value={gender}
+          onChange={(e) => setGender(e.target.value)}
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+        >
+          <option value="">Select gender...</option>
+          {GENDER_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+        <p className="mt-1 text-[11px] text-slate-500">
+          Used only for school records and visible only to administrators.
+        </p>
       </div>
 
       <div>

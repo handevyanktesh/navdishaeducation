@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { getSupabasePublicEnv } from "./env";
 
 export type UserRole = "admin" | "teacher" | "student" | "pending";
-export type UserStatus = "active" | "pending" | "suspended";
+export type UserStatus = "active" | "pending" | "suspended" | "rejected";
 
 export interface UserProfile {
   id: string;

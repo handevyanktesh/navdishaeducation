@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   Building2,
+  ClipboardList,
   GraduationCap,
   LayoutDashboard,
   LogOut,
@@ -9,12 +10,12 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import type { UserProfile } from "@/lib/supabase/server";
+import { createSupabaseServerClient, type UserProfile } from "@/lib/supabase/server";
 
 interface NavItem {
   href: string;
   label: string;
-  icon: "dashboard" | "schools" | "users" | "enquiries";
+  icon: "dashboard" | "schools" | "users" | "enquiries" | "audit";
 }
 
 function getNavItems(role: UserProfile["role"]): NavItem[] {
@@ -24,6 +25,7 @@ function getNavItems(role: UserProfile["role"]): NavItem[] {
       { href: "/admin/schools", label: "Schools", icon: "schools" },
       { href: "/admin/users", label: "Users & Invites", icon: "users" },
       { href: "/admin/enquiries", label: "Enquiries", icon: "enquiries" },
+      { href: "/admin/audit-logs", label: "Audit Logs", icon: "audit" },
     ];
   }
   if (role === "teacher") {
@@ -43,29 +45,46 @@ function NavIcon({ icon }: { icon: NavItem["icon"] }) {
       return <Users className="w-4 h-4" />;
     case "enquiries":
       return <Mail className="w-4 h-4" />;
+    case "audit":
+      return <ClipboardList className="w-4 h-4" />;
     default:
       return <LayoutDashboard className="w-4 h-4" />;
   }
 }
 
-export function PortalShell({
+export async function PortalShell({
   profile,
   email,
   activePath,
+  pendingUsersCount,
   children,
 }: {
   profile: UserProfile | null;
   email: string;
   activePath: string;
+  pendingUsersCount?: number;
   children: ReactNode;
 }) {
   const role = profile?.role ?? "pending";
   const navItems = getNavItems(role);
 
+  let resolvedPendingCount = pendingUsersCount ?? 0;
+  if (role === "admin" && pendingUsersCount === undefined) {
+    const supabase = await createSupabaseServerClient();
+    if (supabase) {
+      const { count } = await supabase
+        .from("profiles")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pending")
+        .neq("role", "admin");
+      resolvedPendingCount = count ?? 0;
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#f3f7fc] flex flex-col md:flex-row">
-      {/* Left Rail */}
-      <aside className="w-full md:w-64 shrink-0 bg-[#0f1f4b] text-white flex flex-col justify-between">
+      {/* Left Rail (fixed full height on desktop) */}
+      <aside className="w-full md:w-64 md:fixed md:inset-y-0 md:left-0 md:h-screen md:overflow-y-auto shrink-0 bg-[#0f1f4b] text-white flex flex-col justify-between z-30">
         <div>
           <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5">
@@ -97,7 +116,12 @@ export function PortalShell({
                   }`}
                 >
                   <NavIcon icon={item.icon} />
-                  <span>{item.label}</span>
+                  <span className="flex-1">{item.label}</span>
+                  {item.href === "/admin/users" && resolvedPendingCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-400 text-[#0f1f4b] text-[11px] font-extrabold">
+                      {resolvedPendingCount}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -139,7 +163,7 @@ export function PortalShell({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 sm:p-8 lg:p-10">{children}</main>
+      <main className="flex-1 min-w-0 md:ml-64 p-6 sm:p-8 lg:p-10">{children}</main>
     </div>
   );
 }

@@ -7,10 +7,11 @@
 - **Backend (`backend/`):** **Supabase** (PostgreSQL, Auth, RLS, migrations in `backend/supabase/migrations/`).
 
 ## Database & Security Model
-- **Tables:** `public.schools`, `public.profiles`, `public.invitations`, `public.enquiries`.
-- **Single-Admin Lock:** `profiles_single_admin_idx` + `profiles_only_owner_admin` (`navdishaeducation@gmail.com`).
+- **Tables:** `public.schools`, `public.profiles`, `public.invitations`, `public.enquiries`, `public.user_private_details`, `public.audit_logs`.
+- **Single-Admin Lock:** `profiles_single_admin_idx` + `profiles_only_owner_admin` (`navdishaeducation@gmail.com`) + `profiles_prevent_admin_delete` trigger.
 - **Role Guard:** Column-level `REVOKE`/`GRANT` + fail-closed `guard_profile_privileged_columns()` trigger.
-- **Invitation Claim:** Triggers on `auth.users` insert/verify and `public.invitations` insert claim roles only when `email_confirmed_at IS NOT NULL` (and never modify `admin`).
+- **School Delete Guard:** `schools_prevent_delete_if_referenced` trigger blocks deleting schools referenced by `profiles` or `invitations`.
+- **Invitation Claim:** Triggers on `auth.users` insert/verify and `public.invitations` insert claim roles only when `email_confirmed_at IS NOT NULL`, and mark invitations accepted only after updating a non-admin profile.
 
 ## Authentication & Routing
 - **Google OAuth** + **Email/Password + 6-digit Email OTP** signup & recovery (`/login`, `/signup`, `/forgot-password`, `/auth/callback`, `/auth/signout`).
