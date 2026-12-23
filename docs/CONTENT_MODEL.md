@@ -1,7 +1,7 @@
-# NavDisha Education — Content & Live Class Model (Phase 2A Design)
+# NavDisha Education — Content & Live Class Model (Phase 2B Design)
 
-> **Status:** Read-only design proposal on branch `feat/content-model`. No migrations, code changes, or live database changes have been made.  
-> **Safety Context:** There is **one** live Supabase project; all future migrations must be strictly additive, idempotent, and tested via role-impersonation SQL before applying. Student data belongs to **minors**.
+> **Status:** Revised & decided design on branch `feat/content-model`. No migrations have been applied and no live database has been touched.  
+> **Safety Context:** There is **one** live Supabase project; all migrations are strictly additive, idempotent, and verified via role-impersonation SQL tests before applying. Student data belongs to **minors**.
 
 ---
 
@@ -32,58 +32,72 @@
 
 ---
 
-## 2. Proposed Tables
+## 2. Proposed Tables (Decided)
 
-All content tables live in `public`, have `created_at timestamptz not null default now()`, `updated_at timestamptz not null default now()`, and attach `before update ... execute function public.set_updated_at()`.  
-**Design principle:** Courses are **one global catalogue** owned by the Navdisha admin (no `school_id` on courses/subjects/chapters). Schools remain on `profiles.school_id` for student/teacher affiliation.
+All new tables live in `public`, have `created_at timestamptz not null default now()`, `updated_at timestamptz not null default now()`, and attach `before update ... execute function public.set_updated_at()`.  
+**Decided conventions:**
+- **Read-only table privileges for `authenticated`:** Every new table executes `enable row level security; revoke all on ... from anon, authenticated; grant select on ... to authenticated;`. No `INSERT`, `UPDATE`, or `DELETE` grants for `anon` or `authenticated`, and no admin `FOR ALL` policies. All admin writes go through service-role API routes with `audit_logs`.
+- **Text constraints:** Titles/names enforce `char_length(trim(...)) between 1 and 200`; descriptions enforce `char_length(...) <= 4000`; URLs (`meeting_url`, `banners.link_url`) enforce `~* '^https://[^\s]+$' and char_length(...) <= 2048`. All title uniqueness uses `lower(trim(...))` unique indexes.
+- **Lifecycle & timezones (Decided):** Admin UI defaults to archiving (`is_active = false`) rather than hard-deleting content. All timestamps are stored as `timestamptz` (UTC) and converted from/to IST (`Asia/Kolkata`) in the Admin UI.
 
 ### 2.1 `public.boards`
-Admin-managed curriculum boards (e.g., `CBSE`, `Maharashtra State Board`, `ICSE`).
 - `id uuid primary key default gen_random_uuid()`
-- `name text not null`
+- `name text not null check (char_length(trim(name)) between 1 and 200)`
 - `slug text not null unique`
 - `display_order integer not null default 0`
 - `is_active boolean not null default true`
 - `created_at`, `updated_at`
-- **Indexes:** `create unique index boards_name_lower_uidx on public.boards (lower(trim(name)));`
+- **Unique index:** `boards_name_lower_uidx` on `(lower(trim(name)))`
+- **Seeds:** `CBSE`, `Maharashtra State Board`, `ICSE` (`on conflict do nothing`).
 
 ### 2.2 `public.courses`
-Global course catalogue. `board_id` and `grade` are **nullable** so Foundation courses can omit either or both.
+Global course catalogue (no `school_id`, no `courses.slug`).
 - `id uuid primary key default gen_random_uuid()`
-- `board_id uuid references public.boards(id) on delete restrict` (nullable)
-- `grade smallint check (grade is null or (grade between 5 and 12))` (nullable)
-- `title text not null`
-- `slug text not null unique`
-- `description text not null default ''`
+- `board_id uuid references public.boards(id) on delete restrict` (nullable for Foundation)
+- `grade smallint check (grade is null or (grade between 5 and 12))` (nullable for Foundation)
+- `kind text not null default 'board' check (kind in ('board', 'foundation'))`
+- `title text not null check (char_length(trim(title)) between 1 and 200)`
+- `description text not null default '' check (char_length(description) <= 4000)`
 - `is_active boolean not null default true`
 - `display_order integer not null default 0`
 - `created_at`, `updated_at`
-- **Indexes:** `(board_id, grade, is_active)`, `(display_order)`
+- **Check (`courses_kind_scope_check`):** `kind = 'foundation' or (board_id is not null and grade is not null)`
+- **Unique index:** `courses_scope_title_lower_uidx` on `(coalesce(board_id, '00000000-0000-0000-0000-000000000000'::uuid), coalesce(grade, 0), kind, lower(trim(title)))`
 
 ### 2.3 `public.subjects`
-Subjects within a course (teacher assignments attach here).
 - `id uuid primary key default gen_random_uuid()`
 - `course_id uuid not null references public.courses(id) on delete restrict`
-- `title text not null`
+- `title text not null check (char_length(trim(title)) between 1 and 200)`
 - `display_order integer not null default 0`
 - `is_active boolean not null default true`
 - `created_at`, `updated_at`
-- **Constraints:** `unique (course_id, title)` (or case-insensitive unique index on `(course_id, lower(trim(title)))`)
-- **Indexes:** `(course_id, display_order)`
+- **Unique index:** `subjects_course_title_lower_uidx` on `(course_id, lower(trim(title)))`
 
 ### 2.4 `public.chapters`
-Chapters within a subject.
 - `id uuid primary key default gen_random_uuid()`
 - `subject_id uuid not null references public.subjects(id) on delete restrict`
-- `title text not null`
-- `description text not null default ''`
+- `title text not null check (char_length(trim(title)) between 1 and 200)`
+- `description text not null default '' check (char_length(description) <= 4000)`
 - `display_order integer not null default 0`
 - `is_active boolean not null default true`
 - `created_at`, `updated_at`
-- **Indexes:** unique index on `(subject_id, lower(trim(title)))`; index on `(subject_id, display_order)`
+- **Unique index:** `chapters_subject_title_lower_uidx` on `(subject_id, lower(trim(title)))`
 
-### 2.5 `public.course_enrolments`
-Manual admin enrolment of a student into a course.
+### 2.5 `public.banners`
+- `id uuid primary key default gen_random_uuid()`
+- `title text not null check (char_length(trim(title)) between 1 and 200)`
+- `description text not null default '' check (char_length(description) <= 4000)`
+- `image_path text` (nullable; `banners_image_path_check`: `image_path is null or (char_length(image_path) <= 300 and image_path ~ '^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$' and image_path !~ '\.\.')`)
+- `link_url text check (link_url is null or (link_url ~* '^https://[^\s]+$' and char_length(link_url) <= 2048))`
+- `audience text not null default 'all' check (audience in ('all', 'students', 'teachers'))`
+- `status text not null default 'hidden' check (status in ('shown', 'hidden'))`
+- `display_order integer not null default 0`
+- `starts_at timestamptz` (nullable)
+- `ends_at timestamptz` (nullable)
+- `created_at`, `updated_at`
+- **Check:** `check (ends_at is null or starts_at is null or ends_at >= starts_at)`
+
+### 2.6 `public.course_enrolments`
 - `id uuid primary key default gen_random_uuid()`
 - `student_id uuid not null references public.profiles(id) on delete cascade`
 - `course_id uuid not null references public.courses(id) on delete restrict`
@@ -92,117 +106,88 @@ Manual admin enrolment of a student into a course.
 - `ends_at timestamptz` (nullable)
 - `enrolled_by uuid references public.profiles(id) on delete set null`
 - `created_at`, `updated_at`
-- **Constraints:**
-  - `unique (student_id, course_id)` — one enrolment row per student per course.
-  - `check (ends_at is null or starts_at is null or ends_at >= starts_at)`
-- **Indexes:** `(student_id, is_active)`, `(course_id, is_active)`
-- **Non-obvious choice:** Enrolment is at the `course` level (not per school) so students in any partner school can be enrolled in the shared catalogue; `on delete restrict` on `course_id` prevents deleting courses with active/historical enrolments.
+- **Constraints:** `unique (student_id, course_id)`, `check (ends_at is null or starts_at is null or ends_at >= starts_at)`
+- **Trigger (`validate_enrolment_student`):** `BEFORE INSERT OR UPDATE OF student_id` verifies `profiles.role = 'student'` (any status; SQLSTATE `23514`).
 
-### 2.6 `public.subject_teachers`
-Admin assignment of teachers to subjects within a course.
+### 2.7 `public.subject_teachers`
 - `id uuid primary key default gen_random_uuid()`
 - `teacher_id uuid not null references public.profiles(id) on delete cascade`
 - `subject_id uuid not null references public.subjects(id) on delete restrict`
 - `assigned_by uuid references public.profiles(id) on delete set null`
 - `created_at`, `updated_at`
 - **Constraints:** `unique (teacher_id, subject_id)`
-- **Indexes:** `(teacher_id)`, `(subject_id)`
+- **Trigger (`validate_subject_teacher`):** `BEFORE INSERT OR UPDATE OF teacher_id` verifies `profiles.role = 'teacher'` (any status; SQLSTATE `23514`).
 
-### 2.7 `public.live_classes`
-Scheduled live sessions (metadata only; **meeting link is NOT stored here**).
+### 2.8 `public.live_classes`
 - `id uuid primary key default gen_random_uuid()`
 - `course_id uuid not null references public.courses(id) on delete restrict`
 - `subject_id uuid not null references public.subjects(id) on delete restrict`
 - `chapter_id uuid references public.chapters(id) on delete set null` (nullable)
 - `teacher_id uuid not null references public.profiles(id) on delete restrict`
-- `title text not null`
-- `description text not null default ''`
+- `teacher_name text not null` (maintained by `BEFORE INSERT OR UPDATE` trigger from `profiles.full_name`)
+- `title text not null check (char_length(trim(title)) between 1 and 200)`
+- `description text not null default '' check (char_length(description) <= 4000)`
 - `starts_at timestamptz not null`
 - `duration_minutes integer not null check (duration_minutes between 5 and 480)`
 - `status text not null default 'scheduled' check (status in ('scheduled', 'completed', 'cancelled'))`
 - `created_at`, `updated_at`
-- **Consistency trigger:** `BEFORE INSERT OR UPDATE` trigger verifies `subject_id` belongs to `course_id` and (if `chapter_id` is non-null) `chapter_id` belongs to `subject_id`.
-- **Indexes:** `(course_id, starts_at)`, `(subject_id, starts_at)`, `(teacher_id, starts_at)`
+- **Trigger (`validate_live_class_write`):** Enforces `subject_id` belongs to `course_id` and `chapter_id` (if non-null) belongs to `subject_id` on every insert/update; verifies `teacher_id` is an active teacher assigned to `subject_id` in `public.subject_teachers` on `INSERT` or when `teacher_id`/`subject_id` changes (allowing admins to edit existing/completed classes even if the teacher is later suspended); refreshes `teacher_name` from `profiles.full_name` on every insert/update (keeping the previous value if the profile row is missing).
 
-### 2.8 `public.live_class_links`
-Separate table holding the sensitive meeting URL so `live_classes` schedules can be viewed without exposing join links outside the join window.
+### 2.9 `public.live_class_links`
 - `live_class_id uuid primary key references public.live_classes(id) on delete cascade`
-- `meeting_url text not null check (meeting_url ~* '^https://')`
+- `meeting_url text not null check (meeting_url ~* '^https://[^\s]+$' and char_length(meeting_url) <= 2048)`
 - `updated_by uuid references public.profiles(id) on delete set null`
 - `created_at`, `updated_at`
-
-### 2.9 `public.banners`
-Announcement/promotional banners for active app users.
-- `id uuid primary key default gen_random_uuid()`
-- `title text not null`
-- `description text not null default ''`
-- `image_path text` (nullable; path inside `banners` Storage bucket)
-- `link_url text check (link_url is null or link_url ~* '^https://')` (nullable)
-- `status text not null default 'hidden' check (status in ('shown', 'hidden'))`
-- `display_order integer not null default 0`
-- `starts_at timestamptz` (nullable)
-- `ends_at timestamptz` (nullable)
-- `created_at`, `updated_at`
-- **Constraints:** `check (ends_at is null or starts_at is null or ends_at >= starts_at)`
-- **Indexes:** `(status, display_order)`
 
 ### Extension Points (Out of Scope Now)
 Future phases will attach: `recorded_lectures` (`chapter_id` FK), `questions` / `assessments` (`chapter_id` / `subject_id` FK), `notifications`, `payments` / `subscriptions`, localized `marathi_*` columns, `trials`, and `support_requests`.
 
 ---
 
-## 3. RLS Matrix & Privacy Controls
+## 3. RLS Matrix & Privacy Controls (Decided)
 
-### New Helper Functions (`security definer set search_path = ''`, `authenticated` only)
+### Helper Functions (`security definer set search_path = ''`, `revoke all from public, anon`, `grant execute to authenticated`)
+All RLS policies use **only** these helper functions for cross-table checks (no direct subqueries on other RLS-protected tables, preventing recursion):
 1. `public.is_active_student()` — `profiles` has `id = (select auth.uid())`, `role = 'student'`, `status = 'active'`.
-2. `public.is_student_enrolled_in_course(p_course_id uuid)` — `is_active_student()` AND exists `course_enrolments` row with `student_id = (select auth.uid())`, `course_id = p_course_id`, `is_active = true`, `(starts_at is null or starts_at <= now())`, `(ends_at is null or ends_at >= now())`.
-3. `public.is_teacher_assigned_to_subject(p_subject_id uuid)` — `is_active_teacher()` AND exists `subject_teachers` row with `teacher_id = (select auth.uid())` and `subject_id = p_subject_id`.
-4. `public.can_join_live_class(p_live_class_id uuid)` — returns `true` iff:
-   - `public.is_admin()`, OR
-   - `public.is_active_teacher()` and `live_classes.teacher_id = (select auth.uid())`, OR
-   - `public.is_student_enrolled_in_course(live_classes.course_id)` AND `live_classes.status = 'scheduled'` AND `now() >= live_classes.starts_at - interval '15 minutes'` AND `now() <= live_classes.starts_at + make_interval(mins => live_classes.duration_minutes)`.
+2. `public.student_can_access_course(p_course_id uuid)` — `is_active_student()` AND `courses.is_active = true` AND valid active `course_enrolments` row at `now()`.
+3. `public.student_can_access_subject(p_subject_id uuid)` — `subjects.is_active = true` AND `student_can_access_course(subjects.course_id)`.
+4. `public.student_can_access_chapter(p_chapter_id uuid)` — `chapters.is_active = true` AND `student_can_access_subject(chapters.subject_id)`.
+5. `public.student_can_access_live_class(p_course_id uuid, p_subject_id uuid, p_chapter_id uuid)` — `student_can_access_course(p_course_id)` AND `subject.is_active = true` AND (`p_chapter_id is null` OR `chapter.is_active = true`).
+6. `public.is_teacher_assigned_to_subject(p_subject_id uuid)` — `is_active_teacher()` AND exists `subject_teachers` row for `(select auth.uid())` + `p_subject_id`.
+7. `public.is_teacher_assigned_to_course(p_course_id uuid)` — `is_active_teacher()` AND `courses.is_active = true` AND exists `subject_teachers` joined to active `subjects` in `p_course_id`.
+8. `public.teacher_can_access_chapter(p_chapter_id uuid)` — `chapters.is_active = true` AND `is_teacher_assigned_to_subject(chapters.subject_id)`.
+9. `public.can_join_live_class(p_live_class_id uuid)` — `is_admin()`, OR (`is_active_teacher()` and `lc.teacher_id = (select auth.uid())`), OR (`student_can_access_live_class(lc.course_id, lc.subject_id, lc.chapter_id)` AND `lc.status = 'scheduled'` AND `now() >= lc.starts_at - interval '15 minutes'` AND `now() <= lc.starts_at + make_interval(mins => lc.duration_minutes)`).
 
-### Access Matrix (`anon` and `pending/rejected/suspended` get **DENIED** on all tables below)
+### Access Matrix (`SELECT` only for `authenticated`; **all** `INSERT`/`UPDATE`/`DELETE` denied for `anon` & `authenticated`)
 
-| Table | Active Student | Active Teacher | Admin |
-|---|---|---|---|
-| `boards` | `SELECT` where `is_active = true` | `SELECT` where `is_active = true` | `ALL` (`is_admin()`) |
-| `courses` | `SELECT` where `is_active = true` AND `is_student_enrolled_in_course(id)` | `SELECT` where `is_active = true` AND exists assigned subject in course | `ALL` |
-| `subjects` | `SELECT` where `is_active = true` AND `is_student_enrolled_in_course(course_id)` | `SELECT` where `is_active = true` AND `is_teacher_assigned_to_subject(id)` | `ALL` |
-| `chapters` | `SELECT` where `is_active = true` AND enrolled in parent course | `SELECT` where `is_active = true` AND assigned to parent `subject_id` | `ALL` |
-| `course_enrolments` | `SELECT` where `student_id = (select auth.uid())` | **DENIED** (0 rows) | `ALL` |
-| `subject_teachers` | **DENIED** (0 rows) | `SELECT` where `teacher_id = (select auth.uid())` | `ALL` |
-| `live_classes` | `SELECT` where `is_student_enrolled_in_course(course_id)` | `SELECT` where `teacher_id = (select auth.uid())` or `is_teacher_assigned_to_subject(subject_id)` | `ALL` |
-| `live_class_links` | `SELECT` ONLY when `can_join_live_class(live_class_id)` (15 min before start → end, `scheduled` only) | `SELECT` where class `teacher_id = (select auth.uid())`; `UPDATE (meeting_url, updated_by)` where `teacher_id = (select auth.uid())` (future UI) | `ALL` |
-| `banners` | `SELECT` where `is_active_student()` AND `status = 'shown'` AND within `starts_at`/`ends_at` | `SELECT` where `is_active_teacher()` AND `status = 'shown'` AND within `starts_at`/`ends_at` | `ALL` |
+| Table | `anon` & `pending/rejected/suspended` | Active Student | Active Teacher | Admin |
+|---|---|---|---|---|
+| `boards` | **DENIED** | `SELECT` (`is_active_student() and is_active`) | `SELECT` (`is_active_teacher() and is_active`) | `SELECT` (`is_admin()`) |
+| `courses` | **DENIED** | `SELECT` (`student_can_access_course(id)`) | `SELECT` (`is_teacher_assigned_to_course(id)`) | `SELECT` (`is_admin()`) |
+| `subjects` | **DENIED** | `SELECT` (`is_active and student_can_access_course(course_id)`) | `SELECT` (`is_active and is_teacher_assigned_to_subject(id)`) | `SELECT` (`is_admin()`) |
+| `chapters` | **DENIED** | `SELECT` (`student_can_access_chapter(id)`) | `SELECT` (`teacher_can_access_chapter(id)`) | `SELECT` (`is_admin()`) |
+| `banners` | **DENIED** | `SELECT` (`is_active_student() and status = 'shown' and audience in ('all','students')` and valid dates) | `SELECT` (`is_active_teacher() and status = 'shown' and audience in ('all','teachers')` and valid dates) | `SELECT` (`is_admin()`) |
+| `course_enrolments` | **DENIED** | `SELECT` (`is_active_student() and student_id = (select auth.uid())`) | **DENIED** (0 rows) | `SELECT` (`is_admin()`) |
+| `subject_teachers` | **DENIED** | **DENIED** (0 rows) | `SELECT` (`is_active_teacher() and teacher_id = (select auth.uid())`) | `SELECT` (`is_admin()`) |
+| `live_classes` | **DENIED** | `SELECT` (`student_can_access_live_class(course_id, subject_id, chapter_id)`) — includes `scheduled`, `completed`, `cancelled` | `SELECT` (`is_active_teacher() and (teacher_id = (select auth.uid()) or is_teacher_assigned_to_subject(subject_id))`) | `SELECT` (`is_admin()`) |
+| `live_class_links` | **DENIED** | `SELECT` (`can_join_live_class(live_class_id)` — 15m before start → end, `scheduled` only) | `SELECT` (`can_join_live_class(live_class_id)` — owning active teacher only) | `SELECT` (`is_admin()`) |
 
-### Minor-Data & Leak Prevention Callouts
-- **Student-to-student isolation:** `course_enrolments` is strictly `student_id = auth.uid()`. Students cannot see who else is enrolled in their course.
-- **Teacher-to-student isolation:** Teachers get **0 rows** on `course_enrolments`, preventing teachers from enumerating enrolled minors across schools.
-- **Existing `profiles` teacher policy note:** Existing migration `20261211112000` has `"Active teachers can view profiles in own school"` on `public.profiles`. Mobile teacher queries must **never** select `email`, and any future teacher roster feature should avoid exposing student email addresses.
-- **Join-window enforcement:** Keeping `meeting_url` in `live_class_links` with `can_join_live_class()` ensures students cannot fetch meeting URLs via PostgREST before the 15-minute window or after the class ends.
+*Note:* Teacher link editing is deferred to Phase 4 (via an audited `SECURITY DEFINER` RPC).
 
 ---
 
-## 4. Storage (`banners` Bucket)
+## 4. Storage (`banners` Bucket — Decided)
 
-- **Bucket:** `banners`
-- **Visibility:** **Public** (`public = true`) — stores only non-PII banner graphics, allowing direct CDN image URLs in React Native without signed-URL churn.
-- **Limits:** `file_size_limit = 2097152` (2 MB), `allowed_mime_types = ['image/png', 'image/jpeg', 'image/webp']`.
-- **RLS on `storage.objects` (`bucket_id = 'banners'`):**
-  - `SELECT`: public / `authenticated` (read-only).
-  - `INSERT`, `UPDATE`, `DELETE`: `to authenticated using (public.is_admin()) with check (public.is_admin())` — admin only.
+- **Bucket:** `banners` (`public = true`, `file_size_limit = 2097152` (2 MB), `allowed_mime_types = ['image/png', 'image/jpeg', 'image/webp']`).
+- **No policies on `storage.objects` for `authenticated` or `anon`:** All uploads/deletes happen server-side via the service-role client using random UUID file names (`banners/<uuid>.<ext>`).
+- **Visibility note:** Because `banners` is a public bucket, images belonging to `hidden` banners remain reachable if someone already knows their direct UUID URL.
 
 ---
 
 ## 5. Admin Pages Plan (`frontend/`)
 
 Follow the exact `requireAdminApi()` + `createSupabaseAdminClient()` + `recordAuditLog()` pattern:
-- **Routes:**
-  - `/admin/catalogue` — Manage `boards`, `courses`, `subjects`, `chapters` (tabs/sections, `PortalShell`).
-  - `/admin/enrolments` — Enrol students in courses (toggle active, start/end dates) & assign teachers to subjects.
-  - `/admin/live-classes` — Schedule/edit/cancel live classes and set `live_class_links.meeting_url`.
-  - `/admin/banners` — Create/edit/reorder banners and upload images to `banners` Storage bucket.
+- **Routes:** `/admin/catalogue`, `/admin/enrolments`, `/admin/live-classes`, `/admin/banners` inside `PortalShell`.
 - **API Route Handlers (`/api/admin/*`):** `boards`, `courses`, `subjects`, `chapters`, `enrolments`, `subject-teachers`, `live-classes`, `banners` (`GET`, `POST`, `PATCH`, `DELETE` as needed).
 - **Validation:** Trim strings, validate UUIDs, enforce `grade` in `5..12` (or null), `duration_minutes` in `5..480`, `https://` prefix on `meeting_url` and `link_url`, and `ends_at >= starts_at`.
 - **Audit Logging:** Extend `AuditLogInput["targetType"]` in `frontend/src/lib/admin/auditLog.ts` to include `"board" | "course" | "subject" | "chapter" | "enrolment" | "subject_teacher" | "live_class" | "banner"`, and call `recordAuditLog()` on every write.
@@ -212,46 +197,29 @@ Follow the exact `requireAdminApi()` + `createSupabaseAdminClient()` + `recordAu
 ## 6. Types for `packages/contracts` (Types Only)
 
 Add pure TypeScript interfaces/unions in `packages/contracts` for mobile consumption:
-- `Board`, `Course`, `Subject`, `Chapter`
+- `Board`, `Course`, `CourseKind` (`"board" | "foundation"`), `Subject`, `Chapter`
 - `CourseEnrolment`, `SubjectTeacher`
 - `LiveClassStatus` (`"scheduled" | "completed" | "cancelled"`), `LiveClass`, `LiveClassLink`
-- `BannerStatus` (`"shown" | "hidden"`), `Banner`
+- `BannerStatus` (`"shown" | "hidden"`), `BannerAudience` (`"all" | "students" | "teachers"`), `Banner`
 
 ---
 
 ## 7. Migration Plan & Verification
 
 ### Ordered Additive Migrations (`backend/supabase/migrations/`)
-1. `..._content_catalogue.sql`: `boards`, `courses`, `subjects`, `chapters`, `banners` + triggers + RLS + seed initial boards (`CBSE`, `Maharashtra State Board`, `ICSE`) with `on conflict do nothing`.
-2. `..._enrolments_and_teacher_assignments.sql`: `course_enrolments`, `subject_teachers` + helper functions + RLS.
-3. `..._live_classes_and_links.sql`: `live_classes`, `live_class_links` + hierarchy consistency trigger + `can_join_live_class()` + RLS.
-4. `..._storage_banners_bucket.sql`: `storage.buckets` (`banners`) + `storage.objects` admin write policies.
+1. `20261223101000_content_catalogue.sql`: `boards`, `courses`, `subjects`, `chapters`, `banners`, `is_active_student()`, `SELECT` grants/policies (admin `SELECT` on courses/subjects/chapters; student/teacher/admin `SELECT` on boards/banners), and board seeds.
+2. `20261223102000_enrolments_and_teacher_assignments.sql`: `course_enrolments`, `subject_teachers`, student/teacher access helper functions, and `SELECT` policies on `courses`, `subjects`, `chapters`, `course_enrolments`, `subject_teachers`.
+3. `20261223103000_live_classes_and_links.sql`: `live_classes`, `live_class_links`, `validate_live_class_write()` trigger, `student_can_access_live_class()`, `can_join_live_class()`, and `SELECT` policies.
+4. `20261223104000_storage_banners_bucket.sql`: `storage.buckets` (`banners` public, 2 MB, png/jpeg/webp), zero `storage.objects` policies for `anon`/`authenticated`.
 
-### Rollback SQL (per migration, in reverse order)
-- Migration 4: `drop policy ... on storage.objects; delete from storage.buckets where id = 'banners';`
-- Migration 3: `drop table if exists public.live_class_links, public.live_classes cascade; drop function if exists public.can_join_live_class(uuid), public.validate_live_class_hierarchy();`
-- Migration 2: `drop table if exists public.subject_teachers, public.course_enrolments cascade; drop function if exists public.is_teacher_assigned_to_subject(uuid), public.is_student_enrolled_in_course(uuid), public.is_active_student();`
-- Migration 1: `drop table if exists public.banners, public.chapters, public.subjects, public.courses, public.boards cascade;`
-
-### Role-Impersonation SQL Test Plan (Inside `BEGIN; ... ROLLBACK;`)
-Run against a test/dev transaction using:
-```sql
-set local role authenticated;
-select set_config('request.jwt.claims', json_build_object('sub', '<USER_UUID>', 'role', 'authenticated')::text, true);
-```
-Verify both **allowed** and **DENIED** (`0` rows or `42501` error) across:
-1. `anon`: `0` rows / `42501` on all 9 content tables.
-2. `pending` / `rejected` / `suspended`: `0` rows on `boards`, `courses`, `subjects`, `chapters`, `course_enrolments`, `live_classes`, `live_class_links`, `banners`.
-3. `active student` (enrolled vs unenrolled): sees only enrolled course/subjects/chapters/classes and own `course_enrolments`; `0` rows on other student's enrolment; `live_class_links` returns `1` row **only** inside `[starts_at - 15m, ends_at]` for `scheduled` class and `0` rows outside window or for `cancelled`/`completed`; `INSERT`/`UPDATE`/`DELETE` rejected (`42501`).
-4. `active teacher` (assigned vs unassigned): sees only assigned subjects/classes; `0` rows on `course_enrolments`; can `UPDATE` `meeting_url` on own class link only (rejected on another teacher's class).
-5. `admin`: full CRUD on all tables and `storage.objects` (`banners`).
+### Rollbacks & Tests
+- **Rollbacks:** `backend/supabase/rollbacks/` (outside `migrations/`, in reverse-dependency order).
+- **SQL Tests:** `backend/supabase/tests/content_model/` (one `BEGIN; ... ROLLBACK;` script per migration using fixed UUIDs, `set local role authenticated`, `request.jwt.claims`, `has_table_privilege` checks, `42501` write-denial checks, and boundary assertions).
 
 ---
 
-## 8. Ranked Risks & Open Questions
+## 8. Ranked Risks
 
-1. **Single live Supabase project (High):** No separate `navdisha-dev` is currently in use; applying migrations directly affects production. *Mitigation:* Always wrap test scripts in `BEGIN; ... ROLLBACK;`, review every migration line-by-line, and test in a staging branch/project if available.
-2. **Existing `profiles` teacher policy exposes student `email` in same school (Medium):** `"Active teachers can view profiles in own school"` allows `SELECT email` on `profiles`. *Mitigation:* Never select `email` in mobile teacher queries; consider tightening in a future dedicated security migration.
-3. **Teacher display name on Student Live Class cards (Medium):** Students cannot read `profiles` of teachers (`"Users can view own profile"` only). *Open Question:* Should we expose a `teacher_display_name` (or a `security definer` view/function returning only `full_name`) on `live_classes` so students see their teacher's name without opening `profiles` RLS?
-4. **Course deletion vs deactivation (Low):** `on delete restrict` protects enrolments/classes. *Confirmation:* Admin UI should default to archiving (`is_active = false`) rather than hard-deleting courses/subjects/chapters.
-5. **Banner timezone handling (Low):** `starts_at` / `ends_at` use `timestamptz` (UTC in DB, IST `+05:30` in Admin UI). Ensure Admin date-time inputs convert local IST to ISO-8601 UTC before saving.
+1. **Single live Supabase project (High):** Migrations apply directly to the live database. *Mitigation:* Always run `backend/supabase/tests/content_model/` inside `BEGIN; ... ROLLBACK;` and review every SQL file before `supabase db push`.
+2. **Existing `profiles` teacher policy exposes student `email` (Medium):** `"Active teachers can view profiles in own school"` allows `SELECT email` on `profiles`. *Mitigation:* Never select `email` in mobile teacher queries; tighten in a future dedicated security migration.
+3. **Public `banners` bucket URLs (Low):** Hidden banner images remain reachable by direct UUID URL until deleted. *Mitigation:* Never upload sensitive/PII imagery to `banners`; delete unused files server-side.
