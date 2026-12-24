@@ -155,9 +155,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (error || !data.user) {
+        const msg = (error?.message ?? "").toLowerCase();
+        if (error?.name === "AuthRetryableFetchError" || msg.includes("network") || msg.includes("fetch")) {
+          return {
+            ok: false,
+            error: "Unable to reach the server. Please check your internet connection and try again.",
+          };
+        }
+        if (msg.includes("email not confirmed")) {
+          return {
+            ok: false,
+            error: "Please verify your email address on navdishaeducation.com before signing in.",
+          };
+        }
+        if (msg.includes("invalid api key") || error?.status === 401) {
+          return {
+            ok: false,
+            error: "App configuration error (invalid API key). Please contact support.",
+          };
+        }
+        if (error?.status === 429 || msg.includes("rate limit")) {
+          return {
+            ok: false,
+            error: "Too many sign-in attempts. Please wait a minute and try again.",
+          };
+        }
         return {
           ok: false,
-          error: "Invalid email or password. Please check your credentials and try again.",
+          error:
+            "Invalid email or password. If you usually sign in with Google on the website, set a password first via Forgot password.",
         };
       }
 
