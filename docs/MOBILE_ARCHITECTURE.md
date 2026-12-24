@@ -85,3 +85,11 @@ const { data: profile, error } = await supabase
 4. **Shared Contracts via Metro:** `mobile/metro.config.js` adds `../packages/contracts` to `watchFolders` and maps `@navdisha/contracts` via `resolver.extraNodeModules`, keeping a single source of truth for `getMobileAccessOutcome` and role/status types.
 5. **Teacher Queries & Student Privacy:** When teacher screens are added later, select **only** the columns needed and **never** query or display email addresses of students.
 6. **Profile Privilege Protection:** `public.profiles` is protected by column-level privileges (`GRANT UPDATE (full_name) ON public.profiles TO authenticated`) and the fail-closed `profiles_guard_privileged_columns` trigger, preventing any client from modifying `role`, `status`, `school_id`, or `email`.
+
+---
+
+## Student Screens & Read-Only Data Access (Phase 3)
+
+- **Navigation (`mobile/src/app/student/`):** 4 bottom tabs (**Home**, **Courses**, **Live**, **Profile**), with a nested Stack under `courses/` (`index` → `[courseId]` → `chapter/[chapterId]`) for native Android back-button behavior.
+- **Read-Only Queries (`mobile/src/lib/student/queries.ts`):** All student screens use the signed-in user's session + publishable key via TanStack Query (`banners`, `courses`, `subjects`, `chapters`, `live_classes`). Queries select only required display columns and **never** select email addresses.
+- **What Is Intentionally NOT Cached:** `public.live_class_links` (`meeting_url`) is **never** prefetched, **never** stored in TanStack Query cache, and **never** logged or displayed. When the student taps **Join Class**, the app performs a direct on-demand `maybeSingle()` lookup (`fetchLiveClassJoinUrl`) so PostgreSQL RLS (`can_join_live_class`) enforces the 15-minute join window at tap time.

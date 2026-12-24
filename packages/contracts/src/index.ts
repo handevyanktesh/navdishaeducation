@@ -1,3 +1,5 @@
+export type * from "./content.ts";
+
 export const USER_ROLES = ["admin", "teacher", "student", "pending"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 

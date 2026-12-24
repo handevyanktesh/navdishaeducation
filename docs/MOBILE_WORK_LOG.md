@@ -1,5 +1,12 @@
 # Mobile Work Log
 
+## 2026-12-24 — Phase 3: Student App Screens & Read-Only Data Layer (`feat/student-app`)
+- **Git Sync:** Committed staged Phase 2C/2D admin files on `feat/admin-content` (`5c811eb`) and merged `feat/content-model` and `feat/admin-content` into `feat/student-app`.
+- **Contracts & Theme:** Re-exported `content.ts` types from `packages/contracts/src/index.ts`; added orange brand accent (`#ea580c`) to `mobile/src/theme/index.ts`; added `privacyPolicy` and `support` URLs to `mobile/src/config/links.ts`.
+- **IST & Queries:** Added `mobile/src/lib/date/ist.ts` (`Intl.DateTimeFormat` with `Asia/Kolkata` + manual UTC+5:30 fallback for Hermes) and `mobile/src/lib/student/queries.ts` (read-only queries for `banners`, `courses`, `subjects`, `chapters`, `live_classes`, plus uncached on-tap `fetchLiveClassJoinUrl`).
+- **Student Tabs & Screens (`mobile/src/app/student/`):** Implemented **Home** (greeting, banner carousel, next live class, my courses shortcuts), **Courses** (enrolled list → course detail with expandable subjects → chapter detail with coming-soon note), **Live** (Upcoming/Completed tabs grouped by IST day, on-tap RLS-gated Join), and **Profile** (name, role, school, app version, privacy/support links, sign out), with loading skeletons, pull-to-refresh, and offline/retry error states.
+- **Docs & Verification:** Updated `docs/MOBILE_ARCHITECTURE.md` and `docs/MOBILE_WORK_LOG.md`; verified `packages/contracts` `npm test`, `mobile` `tsc --noEmit`, `npx expo-doctor`, and `npx expo export --platform android`.
+
 ## 2026-12-22 — Sync `main`, `rejected` Status, Fail-Closed Contracts, Status/Admin Screens & EAS Config (`feat/mobile-foundation`)
 - **Git Sync:** Committed WIP Phase 1 scaffolding (`0dfa4c5`), merged `main` (`550c434`) to bring in `feat/admin-management` migrations (`20261221101500` & `20261221103500`), and resolved `docs/DECISIONS.md` by renumbering the mobile ADR to `ADR-007`.
 - **Contracts:** Added `"rejected"` to `USER_STATUSES` and added pure fail-closed `getMobileAccessOutcome(profile)` in `packages/contracts/src/index.ts`, with 7 unit tests in `packages/contracts/src/index.test.ts` (`npm test` in `packages/contracts/`).

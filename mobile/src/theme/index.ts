@@ -1,6 +1,9 @@
 export const colors = {
   navy: "#0f1f4b",
   navyLight: "#1e336b",
+  orange: "#ea580c",
+  orangeSoft: "#ffedd5",
+  orangeText: "#c2410c",
   green: "#16a34a",
   greenSoft: "#dcfce7",
   greenText: "#15803d",
@@ -9,6 +12,7 @@ export const colors = {
   bgSoft: "#f3f7fc",
   white: "#ffffff",
   border: "#e2e8f0",
+  skeleton: "#e2e8f0",
   textPrimary: "#0f1f4b",
   textSecondary: "#475569",
   textMuted: "#64748b",

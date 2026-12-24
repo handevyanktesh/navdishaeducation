@@ -18,6 +18,7 @@
     "**/*.ts",
     "**/*.tsx",
     "../packages/contracts/src/index.ts",
+    "../packages/contracts/src/content.ts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ]
