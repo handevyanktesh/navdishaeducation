@@ -1,9 +1,23 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+export type AuditTargetType =
+  | "user"
+  | "invitation"
+  | "school"
+  | "enquiry"
+  | "board"
+  | "course"
+  | "subject"
+  | "chapter"
+  | "enrolment"
+  | "subject_teacher"
+  | "live_class"
+  | "banner";
+
 export interface AuditLogInput {
   actorId: string;
   action: string;
-  targetType: "user" | "invitation" | "school" | "enquiry";
+  targetType: AuditTargetType;
   targetId?: string | null;
   details?: Record<string, unknown>;
 }

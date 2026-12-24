@@ -1,21 +1,34 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
+  BookOpen,
   Building2,
   ClipboardList,
   GraduationCap,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Mail,
   ShieldCheck,
+  UserCheck,
   Users,
+  Video,
 } from "lucide-react";
 import { createSupabaseServerClient, type UserProfile } from "@/lib/supabase/server";
 
 interface NavItem {
   href: string;
   label: string;
-  icon: "dashboard" | "schools" | "users" | "enquiries" | "audit";
+  icon:
+    | "dashboard"
+    | "schools"
+    | "users"
+    | "catalogue"
+    | "enrolments"
+    | "liveClasses"
+    | "banners"
+    | "enquiries"
+    | "audit";
 }
 
 function getNavItems(role: UserProfile["role"]): NavItem[] {
@@ -24,6 +37,10 @@ function getNavItems(role: UserProfile["role"]): NavItem[] {
       { href: "/admin", label: "Overview", icon: "dashboard" },
       { href: "/admin/schools", label: "Schools", icon: "schools" },
       { href: "/admin/users", label: "Users & Invites", icon: "users" },
+      { href: "/admin/catalogue", label: "Catalogue", icon: "catalogue" },
+      { href: "/admin/enrolments", label: "Enrolments", icon: "enrolments" },
+      { href: "/admin/live-classes", label: "Live Classes", icon: "liveClasses" },
+      { href: "/admin/banners", label: "Banners", icon: "banners" },
       { href: "/admin/enquiries", label: "Enquiries", icon: "enquiries" },
       { href: "/admin/audit-logs", label: "Audit Logs", icon: "audit" },
     ];
@@ -43,6 +60,14 @@ function NavIcon({ icon }: { icon: NavItem["icon"] }) {
       return <Building2 className="w-4 h-4" />;
     case "users":
       return <Users className="w-4 h-4" />;
+    case "catalogue":
+      return <BookOpen className="w-4 h-4" />;
+    case "enrolments":
+      return <UserCheck className="w-4 h-4" />;
+    case "liveClasses":
+      return <Video className="w-4 h-4" />;
+    case "banners":
+      return <ImageIcon className="w-4 h-4" />;
     case "enquiries":
       return <Mail className="w-4 h-4" />;
     case "audit":
