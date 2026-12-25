@@ -192,21 +192,19 @@ export default function HomePage() {
                       Target Cohort
                     </p>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f1f4b] mt-0.5">
-                      Grades 6 to 12
+                      Grades 5 to 10
                     </h2>
                     <p className="text-sm text-slate-600 mt-1">
-                      Foundation, Olympiad and NEET, JEE, CET preparation
+                      School Syllabus, Foundation and Olympiad preparation
                     </p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
                   {[
+                    { label: "School Syllabus", cardId: "core-stem", target: FOUNDATION_TRACKS[0] },
                     { label: "Foundation", cardId: "core-stem", target: FOUNDATION_TRACKS[0] },
                     { label: "Olympiad", cardId: "national-competitions", target: FOUNDATION_TRACKS[1] },
-                    { label: "NEET", cardId: "track-neet", target: SENIOR_TRACKS[0] },
-                    { label: "JEE", cardId: "track-jee", target: SENIOR_TRACKS[1] },
-                    { label: "CET", cardId: "track-cet", target: SENIOR_TRACKS[2] },
                   ].map((track) => (
                     <button
                       key={track.label}
@@ -332,21 +330,6 @@ export default function HomePage() {
               </h2>
               <div className="mt-8 grid md:grid-cols-3 gap-6">
                 {FOUNDATION_TRACKS.map((card) => (
-                  <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
-                ))}
-              </div>
-            </div>
-
-            {/* Senior Secondary 11-12 */}
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                Senior Secondary Tracks
-              </p>
-              <h3 className="mt-1 text-xl sm:text-3xl font-extrabold text-[#0f1f4b]">
-                Competitive Entrance | Classes 11–12 (NEET, JEE &amp; CET)
-              </h3>
-              <div className="mt-8 grid md:grid-cols-3 gap-6">
-                {SENIOR_TRACKS.map((card) => (
                   <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
                 ))}
               </div>
@@ -648,8 +631,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
           <p>© {new Date().getFullYear()} NavDisha Education. All rights reserved.</p>
           <p className="text-slate-400">
-            Integrated School Partnership Program · Grades 6–12 (Foundation, Olympiad, NEET, JEE,
-            CET)
+            Integrated School Partnership Program · Grades 5–10 (School Syllabus, Foundation,
+            Olympiad)
           </p>
         </div>
       </footer>

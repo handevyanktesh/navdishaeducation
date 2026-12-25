@@ -12,12 +12,12 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "NavDisha Education – Integrated School Partnership Program",
   description:
-    "Empowering Schools. Enriching Students. Bridging school curriculum with competitive exam preparation (Foundation, Olympiad, NEET, JEE, CET) for Grades 6 to 12.",
+    "Empowering Schools. Enriching Students. Bridging school curriculum with Foundation and Olympiad preparation for Grades 5 to 10.",
   keywords: [
     "NavDisha Education",
     "Integrated School Partnership Program",
-    "Foundation Class 6 to 10",
-    "NEET JEE CET School Coaching",
+    "Foundation Class 5 to 10",
+    "School Syllabus Foundation Olympiad",
     "Olympiad Preparation",
     "In-school competitive coaching",
   ],
