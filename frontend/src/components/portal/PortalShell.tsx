@@ -1,15 +1,24 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
+  Bell,
   BookOpen,
   Building2,
+  CalendarPlus,
   ClipboardList,
+  CreditCard,
+  FileQuestion,
   GraduationCap,
+  HelpCircle,
   Image as ImageIcon,
+  Languages,
   LayoutDashboard,
+  Link2,
   LogOut,
   Mail,
+  PlaySquare,
   ShieldCheck,
+  User,
   UserCheck,
   Users,
   Video,
@@ -19,6 +28,7 @@ import { createSupabaseServerClient, type UserProfile } from "@/lib/supabase/ser
 interface NavItem {
   href: string;
   label: string;
+  soon?: boolean;
   icon:
     | "dashboard"
     | "schools"
@@ -28,16 +38,25 @@ interface NavItem {
     | "liveClasses"
     | "banners"
     | "enquiries"
-    | "audit";
+    | "audit"
+    | "schedule"
+    | "links"
+    | "lectures"
+    | "questions"
+    | "profile"
+    | "payments"
+    | "notifications"
+    | "support"
+    | "languages";
 }
 
 function getNavItems(role: UserProfile["role"]): NavItem[] {
   if (role === "admin") {
     return [
-      { href: "/admin", label: "Overview", icon: "dashboard" },
-      { href: "/admin/schools", label: "Schools", icon: "schools" },
+      { href: "/admin", label: "Dashboard", icon: "dashboard" },
       { href: "/admin/users", label: "Users & Invites", icon: "users" },
-      { href: "/admin/catalogue", label: "Catalogue", icon: "catalogue" },
+      { href: "/admin/schools", label: "Schools", icon: "schools" },
+      { href: "/admin/catalogue", label: "Courses", icon: "catalogue" },
       { href: "/admin/enrolments", label: "Enrolments", icon: "enrolments" },
       { href: "/admin/live-classes", label: "Live Classes", icon: "liveClasses" },
       { href: "/admin/banners", label: "Banners", icon: "banners" },
@@ -46,34 +65,73 @@ function getNavItems(role: UserProfile["role"]): NavItem[] {
     ];
   }
   if (role === "teacher") {
-    return [{ href: "/teacher", label: "Teacher Dashboard", icon: "dashboard" }];
+    return [
+      { href: "/teacher", label: "Dashboard", icon: "dashboard" },
+      { href: "/teacher/schedule", label: "Schedule Class", icon: "schedule" },
+      { href: "/teacher/live-classes", label: "Live Class Links", icon: "links" },
+      { href: "/teacher/lectures", label: "Recorded Lectures", icon: "lectures", soon: true },
+      { href: "/teacher/question-bank", label: "Question Bank", icon: "questions", soon: true },
+      { href: "/teacher/profile", label: "My Profile", icon: "profile" },
+    ];
   }
   if (role === "student") {
-    return [{ href: "/student", label: "Student Dashboard", icon: "dashboard" }];
+    return [
+      { href: "/student", label: "Home", icon: "dashboard" },
+      { href: "/student/courses", label: "Courses", icon: "catalogue" },
+      { href: "/student/live", label: "Live Classes", icon: "liveClasses" },
+      { href: "/student/practice", label: "Practice", icon: "questions", soon: true },
+      { href: "/student/profile", label: "Profile", icon: "profile" },
+    ];
   }
   return [];
 }
 
+function getPanelSubtitle(role: UserProfile["role"]): string {
+  if (role === "admin") return "Admin Panel";
+  if (role === "teacher") return "Teacher Panel";
+  if (role === "student") return "Student Portal";
+  return "Learning Portal";
+}
+
 function NavIcon({ icon }: { icon: NavItem["icon"] }) {
+  const cls = "w-4 h-4 shrink-0";
   switch (icon) {
     case "schools":
-      return <Building2 className="w-4 h-4" />;
+      return <Building2 className={cls} />;
     case "users":
-      return <Users className="w-4 h-4" />;
+      return <Users className={cls} />;
     case "catalogue":
-      return <BookOpen className="w-4 h-4" />;
+      return <BookOpen className={cls} />;
     case "enrolments":
-      return <UserCheck className="w-4 h-4" />;
+      return <UserCheck className={cls} />;
     case "liveClasses":
-      return <Video className="w-4 h-4" />;
+      return <Video className={cls} />;
     case "banners":
-      return <ImageIcon className="w-4 h-4" />;
+      return <ImageIcon className={cls} />;
     case "enquiries":
-      return <Mail className="w-4 h-4" />;
+      return <Mail className={cls} />;
     case "audit":
-      return <ClipboardList className="w-4 h-4" />;
+      return <ClipboardList className={cls} />;
+    case "schedule":
+      return <CalendarPlus className={cls} />;
+    case "links":
+      return <Link2 className={cls} />;
+    case "lectures":
+      return <PlaySquare className={cls} />;
+    case "questions":
+      return <FileQuestion className={cls} />;
+    case "profile":
+      return <User className={cls} />;
+    case "payments":
+      return <CreditCard className={cls} />;
+    case "notifications":
+      return <Bell className={cls} />;
+    case "support":
+      return <HelpCircle className={cls} />;
+    case "languages":
+      return <Languages className={cls} />;
     default:
-      return <LayoutDashboard className="w-4 h-4" />;
+      return <LayoutDashboard className={cls} />;
   }
 }
 
@@ -107,44 +165,61 @@ export async function PortalShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f7fc] flex flex-col md:flex-row">
-      {/* Left Rail (fixed full height on desktop) */}
-      <aside className="w-full md:w-64 md:fixed md:inset-y-0 md:left-0 md:h-screen md:overflow-y-auto shrink-0 bg-[#0f1f4b] text-white flex flex-col justify-between z-30">
+    <div className="min-h-screen bg-[#f6f8fc] flex flex-col md:flex-row">
+      {/* Left Rail — matches PDF dark-navy sidebar with white active pill */}
+      <aside className="w-full md:w-64 md:fixed md:inset-y-0 md:left-0 md:h-screen md:overflow-y-auto shrink-0 bg-[#121f45] text-white flex flex-col justify-between z-30">
         <div>
-          <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="rounded-lg bg-white p-1">
-                <img
-                  src="/img/logo.jpg"
-                  alt="NavDisha Education"
-                  className="h-8 w-auto object-contain"
-                />
-              </div>
-              <div>
-                <p className="text-xs font-extrabold tracking-wider uppercase">NavDisha</p>
-                <p className="text-[10px] text-emerald-300 font-semibold">Learning Portal</p>
-              </div>
+          <div className="px-6 pt-6 pb-5 border-b border-white/10">
+            <Link href="/" className="block group">
+              <p className="text-lg font-extrabold tracking-tight text-white leading-tight">
+                NavDisha
+              </p>
+              <p className="text-xs text-slate-300 font-medium mt-0.5">
+                {getPanelSubtitle(role)}
+              </p>
             </Link>
           </div>
 
-          <nav className="p-3 space-y-1">
+          <nav className="px-3 py-4 space-y-1">
             {navItems.map((item) => {
-              const active = activePath === item.href;
+              const active =
+                activePath === item.href ||
+                (item.href !== "/admin" &&
+                  item.href !== "/teacher" &&
+                  item.href !== "/student" &&
+                  activePath.startsWith(`${item.href}/`));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                     active
-                      ? "bg-emerald-600 text-white shadow-xs"
-                      : "text-slate-300 hover:bg-white/10 hover:text-white"
+                      ? "bg-white text-[#121f45] font-semibold shadow-sm"
+                      : "text-slate-200/90 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <NavIcon icon={item.icon} />
-                  <span className="flex-1">{item.label}</span>
+                  <span className="flex-1 truncate">{item.label}</span>
                   {item.href === "/admin/users" && resolvedPendingCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-400 text-[#0f1f4b] text-[11px] font-extrabold">
+                    <span
+                      className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-extrabold ${
+                        active
+                          ? "bg-[#c2410c] text-white"
+                          : "bg-amber-400 text-[#121f45]"
+                      }`}
+                    >
                       {resolvedPendingCount}
+                    </span>
+                  )}
+                  {item.soon && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        active
+                          ? "bg-slate-100 text-slate-600"
+                          : "bg-white/10 text-slate-300"
+                      }`}
+                    >
+                      Soon
                     </span>
                   )}
                 </Link>
@@ -153,11 +228,11 @@ export async function PortalShell({
           </nav>
         </div>
 
-        {/* Signed-in State in Left Rail */}
+        {/* Signed-in state + Log out */}
         <div className="p-4 border-t border-white/10 space-y-3">
-          <div className="rounded-xl bg-white/10 p-3 space-y-1">
+          <div className="rounded-xl bg-white/[0.06] px-3.5 py-2.5 space-y-0.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-300">
                 {role === "admin" ? (
                   <ShieldCheck className="w-3 h-3" />
                 ) : (
@@ -165,30 +240,30 @@ export async function PortalShell({
                 )}
                 {role}
               </span>
-              <span className="text-[10px] text-slate-300 uppercase">
+              <span className="text-[10px] text-emerald-300 uppercase font-semibold">
                 {profile?.status ?? "pending"}
               </span>
             </div>
             <p className="text-xs font-semibold text-white truncate">
               {profile?.full_name || "NavDisha User"}
             </p>
-            <p className="text-[11px] text-slate-300 truncate">{email}</p>
+            <p className="text-[11px] text-slate-300/80 truncate">{email}</p>
           </div>
 
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
+              className="w-full inline-flex items-center justify-start gap-2.5 rounded-xl px-4 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out</span>
+              <LogOut className="w-4 h-4" />
+              <span>Log out</span>
             </button>
           </form>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 md:ml-64 p-6 sm:p-8 lg:p-10">{children}</main>
+      <main className="flex-1 min-w-0 md:ml-64 p-5 sm:p-8 lg:p-10">{children}</main>
     </div>
   );
 }
