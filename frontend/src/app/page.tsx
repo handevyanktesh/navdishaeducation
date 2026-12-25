@@ -202,9 +202,9 @@ export default function HomePage() {
 
                 <div className="flex flex-wrap gap-2.5">
                   {[
-                    { label: "School Syllabus", cardId: "core-stem", target: FOUNDATION_TRACKS[0] },
-                    { label: "Foundation", cardId: "core-stem", target: FOUNDATION_TRACKS[0] },
-                    { label: "Olympiad", cardId: "national-competitions", target: FOUNDATION_TRACKS[1] },
+                    { label: "School Syllabus", cardId: "track-school-syllabus", target: SENIOR_TRACKS[0] },
+                    { label: "Foundation", cardId: "track-foundation", target: SENIOR_TRACKS[1] },
+                    { label: "Olympiad", cardId: "track-olympiad", target: SENIOR_TRACKS[2] },
                   ].map((track) => (
                     <button
                       key={track.label}
@@ -320,16 +320,31 @@ export default function HomePage() {
         {/* Page 5 & Page 6: Curriculum Architecture & Integrated Time Management */}
         <section id="curriculum" className="py-16 sm:py-20 bg-[#f3f7fc]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-            {/* Foundation 6-10 */}
+            {/* Foundation 5-10 */}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Curriculum Architecture
               </p>
               <h2 className="mt-1.5 text-2xl sm:text-4xl font-extrabold text-[#0f1f4b]">
-                Foundation Program | Classes 6–10
+                Foundation Program | Classes 5–10
               </h2>
               <div className="mt-8 grid md:grid-cols-3 gap-6">
                 {FOUNDATION_TRACKS.map((card) => (
+                  <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
+                ))}
+              </div>
+            </div>
+
+            {/* Core Tracks: School Syllabus, Foundation & Olympiad */}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Core Tracks
+              </p>
+              <h3 className="mt-1 text-xl sm:text-3xl font-extrabold text-[#0f1f4b]">
+                Classes 5–10 | School Syllabus, Foundation &amp; Olympiad
+              </h3>
+              <div className="mt-8 grid md:grid-cols-3 gap-6">
+                {SENIOR_TRACKS.map((card) => (
                   <InteractiveCard key={card.id} card={card} onSelect={setSelectedCard} />
                 ))}
               </div>

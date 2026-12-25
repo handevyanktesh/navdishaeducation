@@ -9,8 +9,8 @@ interface EnquiryFormProps {
 
 const ENQUIRY_TYPES = [
   "School Partnership & Demo",
-  "Foundation Program (Grades 6–10)",
-  "NEET / JEE / CET Integrated (Grades 11–12)",
+  "School Syllabus + Foundation (Grades 5–10)",
+  "Olympiad Preparation (Grades 5–10)",
   "Parent / Student Admission Enquiry",
 ];
 
@@ -22,7 +22,7 @@ export function EnquiryForm({ preselectedTopic }: EnquiryFormProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [enquiryType, setEnquiryType] = useState(ENQUIRY_TYPES[0]);
-  const [grades, setGrades] = useState("Grades 6 to 10 (Foundation & Olympiad)");
+  const [grades, setGrades] = useState("Grades 5 to 10 (School Syllabus, Foundation & Olympiad)");
   const [studentCount, setStudentCount] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
@@ -230,9 +230,9 @@ export function EnquiryForm({ preselectedTopic }: EnquiryFormProps) {
             onChange={(e) => setGrades(e.target.value)}
             className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
           >
-            <option>Grades 6 to 10 (Foundation &amp; Olympiad)</option>
-            <option>Grades 11 to 12 (NEET / JEE / CET)</option>
-            <option>All Grades (6 to 12)</option>
+            <option>Grades 5 to 10 (School Syllabus, Foundation &amp; Olympiad)</option>
+            <option>Grades 5 to 7 (School Syllabus &amp; Foundation)</option>
+            <option>Grades 8 to 10 (Foundation &amp; Olympiad)</option>
           </select>
         </div>
         <div className="sm:col-span-1">

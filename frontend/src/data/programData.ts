@@ -91,7 +91,7 @@ export const SOLUTIONS: CardDetail[] = [
     accent: "blue",
     details: {
       overview:
-        "We map our Foundation, Olympiad, NEET, JEE, and CET modules directly onto your school's academic calendar.",
+        "We map our School Syllabus, Foundation, and Olympiad modules directly onto your school's academic calendar.",
       keyPoints: [
         "Zero duplication between school teachers and NavDisha faculty.",
         "Board fundamentals are taught first, then elevated to competitive application.",
@@ -146,7 +146,7 @@ export const OFFERINGS: CardDetail[] = [
     accent: "blue",
     details: {
       overview:
-        "A unified academic planner that bridges CBSE/State Board textbooks with Olympiad, NEET, JEE, and CET syllabi.",
+        "A unified academic planner that bridges CBSE/State Board textbooks with Foundation and Olympiad syllabi.",
       keyPoints: [
         "Topic-by-topic synchronization with school teachers.",
         "Gradual progression from NCERT/Board basics to higher-order thinking.",
@@ -234,13 +234,13 @@ export const FOUNDATION_TRACKS: CardDetail[] = [
     accent: "blue",
     details: {
       overview:
-        "Strong conceptual grounding across all core science and mathematics disciplines for Classes 6–10.",
+        "Strong conceptual grounding across all core science and mathematics disciplines for Classes 5–10.",
       keyPoints: [
         "Physics & Chemistry: Real-world phenomena, numericals, and lab-linked concepts.",
         "Mathematics: Algebra, Geometry, Number Theory, and speed calculation.",
-        "Biology: Visual conceptual mastery building towards NEET.",
+        "Biology: Visual conceptual mastery aligned with school and Olympiad curricula.",
       ],
-      impact: "Prepares students effortlessly for both board exams and Classes 11–12 STEM tracks.",
+      impact: "Prepares students effortlessly for both board exams and higher STEM learning.",
     },
   },
   {
@@ -283,57 +283,57 @@ export const FOUNDATION_TRACKS: CardDetail[] = [
 
 export const SENIOR_TRACKS: CardDetail[] = [
   {
-    id: "track-neet",
-    eyebrow: "GRADES 11–12 · MEDICAL",
-    title: "NEET Integrated",
-    summary: "Physics, Chemistry & Biology aligned with Board + NTA NEET pattern.",
-    iconName: "Stethoscope",
+    id: "track-school-syllabus",
+    eyebrow: "GRADES 5–10 · ACADEMICS",
+    title: "School Syllabus",
+    summary: "Complete textbook mastery aligned with CBSE & State Board classroom schedules.",
+    iconName: "BookOpen",
     accent: "green",
     details: {
       overview:
-        "Intensive NCERT-first preparation for aspiring medical students, delivered inside the school timetable.",
+        "Structured chapter-by-chapter coverage of the regular school syllabus delivered in sync with your school timetable.",
       keyPoints: [
-        "Line-by-line NCERT Biology mastery with assertion-reasoning drills.",
-        "High-yield Physics numericals and Organic/Inorganic Chemistry mechanisms.",
-        "Full-length 720-mark NTA pattern mock tests and error analysis.",
+        "100% alignment with CBSE and State Board Class 5–10 textbooks.",
+        "Clear conceptual explanations, worked examples, and regular revision.",
+        "Chapter-end worksheets and school exam preparation support.",
       ],
-      impact: "Students crack NEET without sacrificing 12th Board scores or burning out in hostels.",
+      impact: "Builds strong fundamentals and consistent board and school exam scores.",
     },
   },
   {
-    id: "track-jee",
-    eyebrow: "GRADES 11–12 · ENGINEERING",
-    title: "JEE (Main & Advanced)",
-    summary: "Deep analytical problem-solving in Physics, Chemistry & Mathematics.",
-    iconName: "Atom",
+    id: "track-foundation",
+    eyebrow: "GRADES 5–10 · CONCEPTUAL",
+    title: "Foundation",
+    summary: "Deep conceptual clarity in Science and Mathematics beyond rote learning.",
+    iconName: "FlaskConical",
     accent: "blue",
     details: {
       overview:
-        "Structured multi-level coaching for IIT/NIT aspirants integrated seamlessly with Senior Secondary academics.",
+        "Strengthens analytical thinking and problem-solving skills in Physics, Chemistry, Mathematics, and Biology for Classes 5–10.",
       keyPoints: [
-        "Concept-to-application progression for JEE Main & Advanced.",
-        "Daily Practice Problems (DPPs) and multi-concept mixed drills.",
-        "CBT-mode mock test series with percentile benchmarking.",
+        "Concept-to-application progression for every core chapter.",
+        "Daily practice drills and multi-concept reasoning questions.",
+        "Early academic confidence with periodic diagnostic feedback.",
       ],
-      impact: "Builds analytical mastery right on your school campus.",
+      impact: "Turns average learners into confident, independent problem solvers.",
     },
   },
   {
-    id: "track-cet",
-    eyebrow: "GRADES 11–12 · STATE ENTRANCE",
-    title: "MHT-CET / State CET",
-    summary: "Speed, accuracy, and state-board aligned entrance preparation.",
-    iconName: "Gauge",
+    id: "track-olympiad",
+    eyebrow: "GRADES 5–10 · COMPETITIONS",
+    title: "Olympiad",
+    summary: "Focused preparation for NSO, IMO, NSTSE, and Homi Bhabha exams.",
+    iconName: "Award",
     accent: "indigo",
     details: {
       overview:
-        "Targeted preparation focused on high-scoring state engineering and pharmacy entrance exams.",
+        "Early exposure to national-level competitive rigor builds sharp logic, speed, and academic recognition.",
       keyPoints: [
-        "100% alignment with State Board Class 11 & 12 textbook syllabus.",
-        "Time-bound MCQ sprints to maximize attempts per minute.",
-        "Previous-year paper banks and chapter-weightage strategy.",
+        "Targeted prep for NSO, IMO, NSTSE, and Homi Bhabha Balvaidnyanik exams.",
+        "High-order thinking (HOTS) question banks and timed mock tests.",
+        "Detailed performance analysis to identify and close topic gaps.",
       ],
-      impact: "Maximizes top-college admissions for the broadest student base.",
+      impact: "Creates a culture of excellence and national recognition right on your campus.",
     },
   },
 ];
@@ -387,7 +387,7 @@ export const CURRICULUM_PHASES: CardDetail[] = [
     accent: "teal",
     details: {
       overview:
-        "Once concepts are solid, students tackle Olympiad, NEET, JEE, and CET level multi-concept problems.",
+        "Once concepts are solid, students tackle Foundation and Olympiad level multi-concept problems.",
       keyPoints: [
         "Shortcut methods, elimination strategies, and time-saving heuristics.",
         "Graded Level-2 and Level-3 workbook modules.",
@@ -472,7 +472,7 @@ export const SCHOOL_BENEFITS: CardDetail[] = [
         "Retains top academic performers through Class 12.",
         "Protects and grows your school's long-term enrolment.",
       ],
-      impact: "Keep your best students on your campus from Grade 6 to Grade 12.",
+      impact: "Keep your best students on your campus from Grade 5 to Grade 10.",
     },
   },
   {
@@ -486,7 +486,7 @@ export const SCHOOL_BENEFITS: CardDetail[] = [
       overview:
         "Become the preferred institution in your city for parents seeking both holistic schooling and competitive excellence.",
       keyPoints: [
-        "Stronger Olympiad, NEET, JEE, and CET selections.",
+        "Stronger school exam, Foundation, and Olympiad results.",
         "Differentiates your school from competing local institutions.",
         "Attracts ambitious new admissions every academic year.",
       ],
@@ -543,7 +543,7 @@ export const IMPLEMENTATION_ROADMAP: CardDetail[] = [
       overview:
         "We begin with a strategic discovery meeting with your school management and principal to tailor the program.",
       keyPoints: [
-        "Define target grades (6–10 Foundation and/or 11–12 NEET/JEE/CET).",
+        "Define target grades (5–10 School Syllabus, Foundation, and Olympiad).",
         "Finalize batch sizes, academic schedule, and partnership scope.",
         "Sign MoU with clear academic KPIs and service-level commitments.",
       ],
@@ -637,10 +637,10 @@ export const VISION_PILLARS: CardDetail[] = [
       overview:
         "Raising the bar for every student by combining board mastery with national competitive readiness.",
       keyPoints: [
-        "Structured STEM & Medical/Engineering pathways from Grade 6 to 12.",
+        "Structured School Syllabus, Foundation & Olympiad pathways from Grade 5 to 10.",
         "Continuous benchmarking and specialist faculty mentorship.",
       ],
-      impact: "Consistent top-tier results across Boards, Olympiads, NEET, JEE, and CET.",
+      impact: "Consistent top-tier results across Boards, Foundation, and Olympiads.",
     },
   },
   {
