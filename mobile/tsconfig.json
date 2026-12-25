@@ -1,0 +1,25 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/assets/*": [
+        "./assets/*"
+      ],
+      "@navdisha/contracts": [
+        "../packages/contracts/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../packages/contracts/src/index.ts",
+    "../packages/contracts/src/content.ts",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
+}

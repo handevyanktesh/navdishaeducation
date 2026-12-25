@@ -23,3 +23,8 @@
 ## ADR-006: Private User Details (`gender`), Audit Logs, and Delete-Safety Guards
 - **Decision:** Store `gender` in a separate `public.user_private_details` table (self-access + admin-only read via RLS, column-level `UPDATE (gender)`), add `public.audit_logs` (admin read-only via RLS, service-role insert), add `'rejected'` to `profiles.status`, and enforce `BEFORE DELETE` triggers on `schools` (if referenced) and `profiles` (`role = 'admin'`).
 - **Rationale:** Keeps sensitive personal attributes isolated from general profile queries, gives admins an immutable activity trail, and prevents accidental deletion of active schools or the sole admin account.
+
+## ADR-007: Android Mobile App (`mobile/`) in Monorepo with `packages/contracts`
+- **Decision:** Add an Android app ("Navdisha Education", `com.navdishaeducation.app`, not final until first Play upload) built with React Native + Expo + Expo Router + TypeScript in `mobile/`, sharing the same Supabase project as `frontend/`. Shared types and constants live in `packages/contracts/` (pure TypeScript, zero dependencies). `mobile/` and `frontend/` must never import from each other.
+- **v1 Scope & Security:** Mobile v1 supports invited, active students and teachers only (`status = 'active'` and `role IN ('student', 'teacher')`) via email + password sign-in only (no sign-up, Google OAuth, or OTP signup; admin stays on web). `SUPABASE_SERVICE_ROLE_KEY` is strictly forbidden in `mobile/`.
+- **Web Adoption Deferred:** Adopting `packages/contracts` in `frontend/` is deferred to a later, separate step that must be verified on a Vercel preview deployment first (since Vercel's Root Directory is `frontend`).

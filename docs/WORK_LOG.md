@@ -62,3 +62,16 @@
 - Authored and applied `20261221103500_admin_management_and_private_details.sql` (`'rejected'` status, `user_private_details`, `audit_logs`, `handle_auth_user_created` gender capture preserving claim order, and delete-safety triggers on `schools` and `profiles`).
 - Implemented Stage 3 (`/signup` gender field, `/pending` profile completion & rejected state) and Stage 4 (`/admin/users`, `/admin/invitations`, `/admin/schools`, `/admin/enquiries`, `/admin/audit-logs`, `PortalShell` pending badge, `recordAuditLog`).
 - Verified `npx tsc --noEmit`, `npm run build`, and Stage 5 DB/HTTP security checks with `TEST-` accounts (all cleaned up; baseline counts and admin profile verified unchanged).
+
+## 2026-12-24 — Phase 2C Part A: Admin Content Catalogue, Enrolments & Teacher Assignments (`feat/admin-content`)
+- Extended `AuditLogInput` (`targetType`) in `frontend/src/lib/admin/auditLog.ts` and added shared validation/error-mapping (`contentValidation.ts`) and IST formatting (`istTime.ts`) helpers.
+- Added pure TypeScript content types in `packages/contracts/src/content.ts` (without importing them in `frontend/`).
+- Implemented `/api/admin/boards`, `/api/admin/courses`, `/api/admin/subjects`, `/api/admin/chapters`, `/api/admin/enrolments`, and `/api/admin/subject-teachers` using `requireAdminApi()`, service-role writes, Postgres error mapping, IST→UTC conversion, and `recordAuditLog()`.
+- Added `/admin/catalogue` (`CatalogueManager.tsx`), `/admin/enrolments` (`EnrolmentsManager.tsx`), and updated `PortalShell.tsx` and `/admin` overview cards.
+- Updated `docs/CONTENT_MODEL.md` and `docs/WORK_LOG.md`.
+- **Verification (`frontend/`):** `npx tsc --noEmit` and `npm run build` passed (`exit 0`).
+
+## 2026-12-24 — Phase 2D: Admin Live Classes & Banners (`feat/admin-content`)
+- Implemented `/api/admin/live-classes` (`GET`, `POST`, `PATCH`) with IST→UTC conversion, compensating delete if `live_class_links` insert fails, DB trigger error mapping (`23514`), and `recordAuditLog()` (never logging `meeting_url`).
+- Implemented `/api/admin/banners` (`GET`, `POST`, `PATCH`, `DELETE`) and `/api/admin/banners/upload` (multipart `FormData`, max 2 MB, PNG/JPEG/WebP magic-byte verification, random UUID path in `banners` bucket via service role, best-effort old image cleanup).
+- Added `/admin/live-classes` (`LiveClassesManager.tsx`), `/admin/banners` (`BannersManager.tsx`), and updated `PortalShell.tsx` and `/admin` overview cards.
